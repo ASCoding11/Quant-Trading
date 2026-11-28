@@ -72,3 +72,8 @@ def test_finds_a_planted_effect(tmp_path):
     hit = [r for r in rules if r["past"] == "past_21d" and r["past_tercile"] == "loser"
            and r["sentiment"] == "positive" and r["target"] == "intraday"]
     assert hit and hit[0]["direction"] == 1 and hit[0]["t_test"] > 2
+
+
+def test_strategy_without_rules_is_empty():
+    s = N.strategy([], None, {}, {}, "intraday")
+    assert s.empty and N._period(s, N.TRAIN).empty and N.perf(s, 1)["days"] == 0

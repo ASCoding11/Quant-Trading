@@ -129,7 +129,9 @@ def _t(x: pd.Series, horizon: int) -> float:
 
 
 def _period(s: pd.Series, period) -> pd.Series:
-    return s[(s.index >= period[0]) & (s.index <= period[1])]
+    if s.empty:
+        return s
+    return s[(s.index >= pd.Timestamp(period[0])) & (s.index <= pd.Timestamp(period[1]))]
 
 
 def cell_daily(sent, terc, target) -> dict[tuple[str, str], pd.Series]:
@@ -185,7 +187,7 @@ def strategy(rules: list[dict], sent, pasts_t, tg, target: str) -> pd.Series:
         num = x.fillna(0).sum(axis=1) if num is None else num + x.fillna(0).sum(axis=1)
         den = m.sum(axis=1) if den is None else den + m.sum(axis=1)
     if num is None:
-        return pd.Series(dtype=float)
+        return pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     return (num / den.replace(0, np.nan)).dropna()
 
 

@@ -1,0 +1,44 @@
+name: sentiment-sheet
+
+# The $0 news sentiment tracker (qtrade/intraday/sentiment_sheet.py) - NOT part of the $10,000 book. Every
+# weekday after the close: the morning's news (out by 9:25 New York) is scored, split by each stock's past
+# day / month, and the news_sentiment study's rules are booked open -> close at the official auction prices
+# in the sheet's "Sentiment tracker" tab. Nothing is sent to a broker.
+
+on:
+  schedule:
+    - cron: "47 22,23 * * 1-5"      # backup for the clock's 17:35 New York run; a booked day is skipped
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentiment-sheet
+  cancel-in-progress: false
+
+jobs:
+  tracker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}            # market data and news only
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      HFT_SHEET_ID: ${{ secrets.HFT_SHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Universe and the study's rules
+        run: |
+          git fetch -q --depth 1 origin results
+          mkdir -p data
+          git show origin/results:intraday/latest/model.json > data/auction_tickers.json
+          git show origin/results:research/latest/sentiment_rules.json > data/sentiment_rules.json || { echo "no study yet"; rm -f data/sentiment_rules.json; }
+      - name: Tracker
+        if: hashFiles('data/sentiment_rules.json') != ''
+        run: python -m qtrade.intraday.sentiment_sheet

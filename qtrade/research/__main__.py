@@ -66,6 +66,9 @@ def main(argv=None):
             elif task == "asia":
                 from .asia import run
                 summary[task] = run(md, ctx, out, cfg)
+            elif task == "sentiment":
+                from .news_sentiment import run
+                summary[task] = run(md, ctx, out, cfg)
             elif task == "news":
                 from .news_zoo import run
                 summary[task] = run(md, ctx, out, cfg)

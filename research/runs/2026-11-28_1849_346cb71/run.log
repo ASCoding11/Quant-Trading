@@ -1,0 +1,47 @@
+18:47:21 INFO    qtrade | downloaded 100 / 1000 tickers
+18:47:29 INFO    qtrade | downloaded 200 / 1000 tickers
+18:47:37 INFO    qtrade | downloaded 300 / 1000 tickers
+18:47:44 INFO    qtrade | downloaded 400 / 1000 tickers
+18:47:52 INFO    qtrade | downloaded 500 / 1000 tickers
+18:48:00 INFO    qtrade | downloaded 600 / 1000 tickers
+18:48:08 INFO    qtrade | downloaded 700 / 1000 tickers
+18:48:15 INFO    qtrade | downloaded 800 / 1000 tickers
+18:48:23 INFO    qtrade | downloaded 900 / 1000 tickers
+18:48:30 INFO    qtrade | downloaded 1000 / 1000 tickers
+18:48:34 INFO    qtrade | research task: sentiment
+18:48:35 INFO    qtrade | sentiment: 796568 articles
+18:48:59 INFO    qtrade | sentiment: 389066 stock-days with news (57.5 per day)
+18:49:03 ERROR   qtrade | task sentiment failed
+Traceback (most recent call last):
+  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/__main__.py", line 71, in main
+    summary[task] = run(md, ctx, out, cfg)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/news_sentiment.py", line 227, in run
+    x = _period(d, period)
+        ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/news_sentiment.py", line 132, in _period
+    return s[(s.index >= period[0]) & (s.index <= period[1])]
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/common.py", line 140, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/arraylike.py", line 65, in __ge__
+    return self._cmp_method(other, operator.ge)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/range.py", line 1468, in _cmp_method
+    return super()._cmp_method(other, op)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 7782, in _cmp_method
+    result = ops.comparison_op(self._values, other, op)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/array_ops.py", line 356, in comparison_op
+    return invalid_comparison(lvalues, rvalues, op)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/invalid.py", line 121, in invalid_comparison
+    raise TypeError(f"Invalid comparison between dtype={left.dtype} and {typ}")
+TypeError: Invalid comparison between dtype=int64 and str
+{
+ "sentiment": {
+  "error": "TypeError: Invalid comparison between dtype=int64 and str"
+ }
+}

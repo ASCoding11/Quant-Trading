@@ -1,0 +1,5 @@
+{
+  "sentiment": {
+    "error": "TypeError: Invalid comparison between dtype=int64 and str"
+  }
+}

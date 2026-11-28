@@ -1,0 +1,49 @@
+{
+ "made": "2026-11-28",
+ "train": [
+  "2016-01-01",
+  "2021-12-31"
+ ],
+ "test": [
+  "2022-01-01",
+  "2026-12-31"
+ ],
+ "cutoff": "09:25 New York",
+ "max_tagged": 3,
+ "rules": [
+  {
+   "past": "past_1d",
+   "past_tercile": "middle",
+   "sentiment": "positive",
+   "target": "intraday",
+   "direction": 1,
+   "bp_train": 4.94,
+   "t_train": 2.78,
+   "bp_test": 4.68,
+   "t_test": 2.71
+  },
+  {
+   "past": "past_1d",
+   "past_tercile": "winner",
+   "sentiment": "negative",
+   "target": "intraday",
+   "direction": -1,
+   "bp_train": -8.43,
+   "t_train": -2.16,
+   "bp_test": 5.99,
+   "t_test": 2.18
+  },
+  {
+   "past": "past_21d",
+   "past_tercile": "middle",
+   "sentiment": "positive",
+   "target": "intraday",
+   "direction": 1,
+   "bp_train": 4.96,
+   "t_train": 2.61,
+   "bp_test": -0.33,
+   "t_test": -0.19
+  }
+ ],
+ "rules_holding_up_in_test": 1
+}

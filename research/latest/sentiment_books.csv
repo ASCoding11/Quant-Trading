@@ -1,0 +1,9 @@
+target,period,rules,days_0bp,bp_day_0bp,sharpe_0bp,bp_day_5bp,sharpe_5bp
+intraday,train,3,1511,5.21,1.59,0.21,0.06
+intraday,test,3,1231,0.99,0.36,-4.01,-1.48
+intraday,train (sentiment only),0,1511,2.44,1.05,-2.56,-1.09
+intraday,test (sentiment only),0,1231,0.46,0.22,-4.54,-2.21
+hold_5d,train,0,0,,,,
+hold_5d,test,0,0,,,,
+hold_5d,train (sentiment only),0,1511,1.49,0.13,0.49,0.04
+hold_5d,test (sentiment only),0,1227,-0.34,-0.03,-1.34,-0.14

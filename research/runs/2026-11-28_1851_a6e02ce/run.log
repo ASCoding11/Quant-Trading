@@ -1,0 +1,91 @@
+18:50:50 INFO    qtrade | using cached prices (1000 tickers, through 2026-11-27)
+18:50:50 INFO    qtrade | research task: sentiment
+18:50:51 INFO    qtrade | sentiment: 796568 articles
+18:51:15 INFO    qtrade | sentiment: 389066 stock-days with news (57.5 per day)
+{
+ "sentiment": {
+  "rules": 3,
+  "books": [
+   {
+    "target": "intraday",
+    "period": "train",
+    "rules": 3,
+    "days_0bp": 1511,
+    "bp_day_0bp": 5.21,
+    "sharpe_0bp": 1.59,
+    "bp_day_5bp": 0.21,
+    "sharpe_5bp": 0.06
+   },
+   {
+    "target": "intraday",
+    "period": "test",
+    "rules": 3,
+    "days_0bp": 1231,
+    "bp_day_0bp": 0.99,
+    "sharpe_0bp": 0.36,
+    "bp_day_5bp": -4.01,
+    "sharpe_5bp": -1.48
+   },
+   {
+    "target": "intraday",
+    "period": "train (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1511,
+    "bp_day_0bp": 2.44,
+    "sharpe_0bp": 1.05,
+    "bp_day_5bp": -2.56,
+    "sharpe_5bp": -1.09
+   },
+   {
+    "target": "intraday",
+    "period": "test (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1231,
+    "bp_day_0bp": 0.46,
+    "sharpe_0bp": 0.22,
+    "bp_day_5bp": -4.54,
+    "sharpe_5bp": -2.21
+   },
+   {
+    "target": "hold_5d",
+    "period": "train",
+    "rules": 0,
+    "days_0bp": 0,
+    "bp_day_0bp": NaN,
+    "sharpe_0bp": NaN,
+    "bp_day_5bp": NaN,
+    "sharpe_5bp": NaN
+   },
+   {
+    "target": "hold_5d",
+    "period": "test",
+    "rules": 0,
+    "days_0bp": 0,
+    "bp_day_0bp": NaN,
+    "sharpe_0bp": NaN,
+    "bp_day_5bp": NaN,
+    "sharpe_5bp": NaN
+   },
+   {
+    "target": "hold_5d",
+    "period": "train (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1511,
+    "bp_day_0bp": 1.49,
+    "sharpe_0bp": 0.13,
+    "bp_day_5bp": 0.49,
+    "sharpe_5bp": 0.04
+   },
+   {
+    "target": "hold_5d",
+    "period": "test (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1227,
+    "bp_day_0bp": -0.34,
+    "sharpe_0bp": -0.03,
+    "bp_day_5bp": -1.34,
+    "sharpe_5bp": -0.14
+   }
+  ]
+ }
+}

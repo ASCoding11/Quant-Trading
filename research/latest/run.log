@@ -1,47 +1,91 @@
-18:47:21 INFO    qtrade | downloaded 100 / 1000 tickers
-18:47:29 INFO    qtrade | downloaded 200 / 1000 tickers
-18:47:37 INFO    qtrade | downloaded 300 / 1000 tickers
-18:47:44 INFO    qtrade | downloaded 400 / 1000 tickers
-18:47:52 INFO    qtrade | downloaded 500 / 1000 tickers
-18:48:00 INFO    qtrade | downloaded 600 / 1000 tickers
-18:48:08 INFO    qtrade | downloaded 700 / 1000 tickers
-18:48:15 INFO    qtrade | downloaded 800 / 1000 tickers
-18:48:23 INFO    qtrade | downloaded 900 / 1000 tickers
-18:48:30 INFO    qtrade | downloaded 1000 / 1000 tickers
-18:48:34 INFO    qtrade | research task: sentiment
-18:48:35 INFO    qtrade | sentiment: 796568 articles
-18:48:59 INFO    qtrade | sentiment: 389066 stock-days with news (57.5 per day)
-18:49:03 ERROR   qtrade | task sentiment failed
-Traceback (most recent call last):
-  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/__main__.py", line 71, in main
-    summary[task] = run(md, ctx, out, cfg)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/news_sentiment.py", line 227, in run
-    x = _period(d, period)
-        ^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Quant-Trading/Quant-Trading/qtrade/research/news_sentiment.py", line 132, in _period
-    return s[(s.index >= period[0]) & (s.index <= period[1])]
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/common.py", line 140, in new_method
-    return method(self, other)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/arraylike.py", line 65, in __ge__
-    return self._cmp_method(other, operator.ge)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/range.py", line 1468, in _cmp_method
-    return super()._cmp_method(other, op)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 7782, in _cmp_method
-    result = ops.comparison_op(self._values, other, op)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/array_ops.py", line 356, in comparison_op
-    return invalid_comparison(lvalues, rvalues, op)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/ops/invalid.py", line 121, in invalid_comparison
-    raise TypeError(f"Invalid comparison between dtype={left.dtype} and {typ}")
-TypeError: Invalid comparison between dtype=int64 and str
+18:50:50 INFO    qtrade | using cached prices (1000 tickers, through 2026-11-27)
+18:50:50 INFO    qtrade | research task: sentiment
+18:50:51 INFO    qtrade | sentiment: 796568 articles
+18:51:15 INFO    qtrade | sentiment: 389066 stock-days with news (57.5 per day)
 {
  "sentiment": {
-  "error": "TypeError: Invalid comparison between dtype=int64 and str"
+  "rules": 3,
+  "books": [
+   {
+    "target": "intraday",
+    "period": "train",
+    "rules": 3,
+    "days_0bp": 1511,
+    "bp_day_0bp": 5.21,
+    "sharpe_0bp": 1.59,
+    "bp_day_5bp": 0.21,
+    "sharpe_5bp": 0.06
+   },
+   {
+    "target": "intraday",
+    "period": "test",
+    "rules": 3,
+    "days_0bp": 1231,
+    "bp_day_0bp": 0.99,
+    "sharpe_0bp": 0.36,
+    "bp_day_5bp": -4.01,
+    "sharpe_5bp": -1.48
+   },
+   {
+    "target": "intraday",
+    "period": "train (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1511,
+    "bp_day_0bp": 2.44,
+    "sharpe_0bp": 1.05,
+    "bp_day_5bp": -2.56,
+    "sharpe_5bp": -1.09
+   },
+   {
+    "target": "intraday",
+    "period": "test (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1231,
+    "bp_day_0bp": 0.46,
+    "sharpe_0bp": 0.22,
+    "bp_day_5bp": -4.54,
+    "sharpe_5bp": -2.21
+   },
+   {
+    "target": "hold_5d",
+    "period": "train",
+    "rules": 0,
+    "days_0bp": 0,
+    "bp_day_0bp": NaN,
+    "sharpe_0bp": NaN,
+    "bp_day_5bp": NaN,
+    "sharpe_5bp": NaN
+   },
+   {
+    "target": "hold_5d",
+    "period": "test",
+    "rules": 0,
+    "days_0bp": 0,
+    "bp_day_0bp": NaN,
+    "sharpe_0bp": NaN,
+    "bp_day_5bp": NaN,
+    "sharpe_5bp": NaN
+   },
+   {
+    "target": "hold_5d",
+    "period": "train (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1511,
+    "bp_day_0bp": 1.49,
+    "sharpe_0bp": 0.13,
+    "bp_day_5bp": 0.49,
+    "sharpe_5bp": 0.04
+   },
+   {
+    "target": "hold_5d",
+    "period": "test (sentiment only)",
+    "rules": 0,
+    "days_0bp": 1227,
+    "bp_day_0bp": -0.34,
+    "sharpe_0bp": -0.03,
+    "bp_day_5bp": -1.34,
+    "sharpe_5bp": -0.14
+   }
+  ]
  }
 }

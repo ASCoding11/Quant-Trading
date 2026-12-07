@@ -20,6 +20,7 @@ returns will be flattered by this. The README explains how to read results.
 from __future__ import annotations
 
 import io
+import re
 import urllib.request
 from pathlib import Path
 
@@ -80,7 +81,12 @@ def candidates_from_wikipedia() -> pd.DataFrame:
         col = next(c for c in tbl.columns if str(c).lower() in ("symbol", "ticker symbol", "ticker"))
         sec = next((c for c in tbl.columns if "sector" in str(c).lower()), None)
         for _, r in tbl.iterrows():
-            rows.append({"ticker": str(r[col]).strip(), "name": "", "index": name,
+            # Wikipedia leaves footnote markers in some cells ("TXCP[35]" on 2026-12-07, which made Alpaca
+            # refuse the whole eod request)
+            t = re.sub(r"\[.*?\]", "", str(r[col])).strip()
+            if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,6}", t):
+                continue
+            rows.append({"ticker": t, "name": "", "index": name,
                          "sector": r[sec] if sec is not None else "", "market_value": float("nan")})
     return pd.DataFrame(rows).drop_duplicates("ticker").reset_index(drop=True)
 

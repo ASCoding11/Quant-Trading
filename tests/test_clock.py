@@ -38,3 +38,23 @@ def test_hft_shadow_is_re_dispatched_every_hour_of_the_session():
     j = _job("hft-shadow.yml")
     keys = [k for h in range(14, 22) for k in C.due(j, pd.Timestamp(f"2026-11-09 {h}:30", tz="UTC"))]
     assert len(keys) == 7 and keys[0].endswith("09:26") and keys[-1].endswith("15:26")
+
+
+def test_slot_already_dispatched_by_another_clock_is_skipped(monkeypatch):
+    """2026-12-07: two clock chains ran side by side and every job ran twice."""
+    times = iter([pd.Timestamp("2026-10-26 17:16", tz="UTC")])
+    clock = {"t": 0.0}
+    monkeypatch.setattr(C.pd.Timestamp, "now", staticmethod(lambda tz=None: next(times)))
+    monkeypatch.setattr(C.time, "time", lambda: clock["t"])
+    monkeypatch.setattr(C.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + 7200))
+    seen, sent = [], []
+    monkeypatch.setattr(C, "already_dispatched", lambda job, repo, since: seen.append((job.workflow, since)) or True)
+    monkeypatch.setattr(C, "dispatch", lambda job, repo, ref: sent.append(job.workflow) or True)
+    C.run(1.0, "o/r", "main")
+    assert ("foreign-sheet.yml", pd.Timestamp("2026-10-26 17:15", tz="UTC")) in seen
+    assert "foreign-sheet.yml" not in sent
+
+
+def test_hft_shadow_is_never_deduped():
+    assert _job("hft-shadow.yml").dedupe is False
+    assert C.slot_time("flip-sleeve.yml|{}|2026-10-26 15:45", C.NY) == pd.Timestamp("2026-10-26 19:45", tz="UTC")

@@ -11,8 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       successor:
-        description: "started by the previous clock (never stands aside)"
+        description: "started by the previous clock (ignores its predecessor when checking for others)"
         default: "false"
+      predecessor:
+        description: "run id of the clock that started this one"
+        default: ""
 
 permissions:
   contents: read
@@ -28,12 +31,25 @@ jobs:
       - name: Stand aside if a clock is already running
         id: check
         run: |
-          # the previous clock starts this one while it is itself still finishing, so it would always look
-          # "running": a successor never stands aside (on 2026-10-30 the chain died exactly that way)
-          if [ "${{ inputs.successor }}" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          RUNNING=$(gh run list -R "${{ github.repository }}" --workflow clock.yml --status in_progress \
-                    --json databaseId -q "[.[] | select(.databaseId != ${{ github.run_id }})] | length")
-          if [ "${RUNNING:-0}" -gt 0 ]; then echo "a clock is running - nothing to do"; echo "run=false" >> "$GITHUB_OUTPUT"
+          # The oldest running clock wins. A successor ignores its own predecessor (still finishing when it starts:
+          # on 2026-10-30 the chain died when successors stood aside for it), but stands aside for any other older
+          # clock - on 2026-12-07 two chains ran side by side and every job was dispatched twice. A watchdog run
+          # stands aside for any other clock, queued ones included.
+          OLDER=$(gh api "repos/${{ github.repository }}/actions/workflows/clock.yml/runs?per_page=30" \
+                  --jq "[.workflow_runs[] | select(.status != \"completed\" and .id < ${{ github.run_id }})
+                        | select(.event != \"schedule\" or (now - (.created_at | fromdateiso8601)) > 300) | .id] | join(\" \")")
+          # (a watchdog that is itself only standing aside lives for seconds: it doesn't count)
+          PRED="${{ inputs.predecessor }}"
+          if [ "${{ inputs.successor }}" = "true" ]; then
+            if [ -n "$PRED" ]; then N=$(echo $OLDER | tr ' ' '\n' | { grep -vx -e "$PRED" -e '' || true; } | wc -l); LIMIT=1
+            else N=$(echo $OLDER | wc -w); LIMIT=2; fi      # started by an older clock that doesn't pass its id
+          else
+            N=$(gh api "repos/${{ github.repository }}/actions/workflows/clock.yml/runs?per_page=30" \
+                --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != ${{ github.run_id }})] | length")
+            LIMIT=1
+          fi
+          echo "other clocks: older=[$OLDER] predecessor=[$PRED] counted=$N limit=$LIMIT"
+          if [ "${N:-0}" -ge "$LIMIT" ]; then echo "another clock is running - standing aside"; echo "run=false" >> "$GITHUB_OUTPUT"
           else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.check.outputs.run == 'true'
@@ -50,5 +66,5 @@ jobs:
       - name: Start the next clock
         if: always() && steps.check.outputs.run == 'true'
         run: |
-          gh workflow run clock.yml -R "${{ github.repository }}" --ref "${{ github.ref_name }}" -f successor=true
+          gh workflow run clock.yml -R "${{ github.repository }}" --ref "${{ github.ref_name }}" -f successor=true -f predecessor=${{ github.run_id }}
           echo "next clock started"

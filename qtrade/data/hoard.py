@@ -23,6 +23,7 @@ import gzip
 import io
 import json
 import os
+import re
 import tarfile
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -309,7 +310,8 @@ def eod(out: Path, public_key: str | None, day: pd.Timestamp | None = None, n: i
     except Exception as exc:
         LOG.warning("universe unavailable (%s) - the hoard's own list", exc)
         names = []
-    syms = list(dict.fromkeys(STOCKS + names))
+    # one malformed symbol makes Alpaca refuse the whole request (2026-12-07: "TXCP[35]")
+    syms = [t for t in dict.fromkeys(STOCKS + names) if re.fullmatch(r"[A-Z][A-Z0-9.]{0,6}", str(t))]
     data = AlpacaBars(feed="sip")
     # the free plan refuses consolidated (SIP) data less than 15 minutes old
     start, end = day + pd.Timedelta(hours=4), min(day + pd.Timedelta(hours=20), now - pd.Timedelta(minutes=16))

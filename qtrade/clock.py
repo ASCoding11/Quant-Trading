@@ -29,6 +29,7 @@ class Job:
     weekdays: bool = True        # Monday-Friday only
     inputs: tuple = ()           # (key, value) pairs for workflow_dispatch
     window_min: int = 25         # still dispatch if the clock was down at the exact minute
+    dedupe: bool = True          # skip the slot if a dispatched run of it already started since the slot time
 
 
 JOBS = [
@@ -36,7 +37,7 @@ JOBS = [
         window_min=20),
     # its own chain runs the session; the hourly re-dispatch restarts it if a link fails (2026-11-09: a run that
     # never started stopped it at 13:10) and otherwise only queues behind the running one
-    Job("hft-shadow.yml", NY, tuple(f"{h:02d}:26" for h in range(9, 16)), window_min=50),
+    Job("hft-shadow.yml", NY, tuple(f"{h:02d}:26" for h in range(9, 16)), window_min=50, dedupe=False),
     Job("flip-sleeve.yml", NY, ("15:45",), window_min=400),
     Job("auction-sheet.yml", NY, ("16:55",), window_min=400),     # after Yahoo's ~16:30-16:45 refresh of Asian bars
     Job("hoard-archive.yml", NY, ("16:45",), inputs=(("job", "eod"),), window_min=400),
@@ -61,6 +62,19 @@ def due(job: Job, now_utc: pd.Timestamp) -> list[str]:
     return out
 
 
+def slot_time(key: str, tz: str) -> pd.Timestamp:
+    return pd.Timestamp(key.rsplit("|", 1)[1]).tz_localize(tz).tz_convert("UTC")
+
+
+def already_dispatched(job: Job, repo: str, since_utc: pd.Timestamp) -> bool:
+    """A dispatched run of this workflow started at or after the slot time - by another clock (two chains ran
+    side by side on 2026-12-07 and every job ran twice) or by hand. Errors count as "no"."""
+    r = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/{job.workflow}/runs?event=workflow_dispatch"
+                        f"&created=>={since_utc:%Y-%m-%dT%H:%M:%SZ}&per_page=1", "--jq", ".total_count"],
+                       capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip().isdigit() and int(r.stdout.strip()) > 0
+
+
 def dispatch(job: Job, repo: str, ref: str) -> bool:
     cmd = ["gh", "workflow", "run", job.workflow, "-R", repo, "--ref", ref]
     for k, v in job.inputs:
@@ -82,6 +96,9 @@ def run(hours: float, repo: str, ref: str, dry_run: bool = False) -> list[str]:
                 if key in done:
                     continue
                 done.add(key)
+                if not dry_run and job.dedupe and already_dispatched(job, repo, slot_time(key, job.tz)):
+                    LOG.info("clock: %s already dispatched - skipped", key)
+                    continue
                 ok = True if dry_run else dispatch(job, repo, ref)
                 fired.append(f"{now:%H:%M}Z {key} {'ok' if ok else 'FAILED'}")
                 LOG.info("clock: %s", fired[-1])

@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: write                  # restarts the clock if it is down
 
 concurrency:
   group: sentiment-sheet
@@ -28,6 +29,11 @@ jobs:
       HFT_SHEET_ID: ${{ secrets.HFT_SHEET_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Restart the clock if it is down
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ensure_clock.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

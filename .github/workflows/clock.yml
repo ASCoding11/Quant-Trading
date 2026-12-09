@@ -1,9 +1,12 @@
 name: clock
+run-name: clock (${{ inputs.successor == 'true' && 'successor' || 'watchdog' }})
 
 # Starts the daily jobs at the right minute (qtrade/clock.py): GitHub's own schedules for this
 # repository fire late or not at all. A clock run stays up ~5.5 hours and dispatches each job
 # once per slot; before it ends it starts the next clock, so one is always running. The hourly
-# schedule is only a watchdog that restarts the chain if it ever breaks.
+# schedule is a watchdog that restarts the chain if it ever breaks; since GitHub often skips it
+# (2026-12-09: the clock's runner was lost at ~14:40 UTC and no watchdog fired for 8 hours), every
+# other workflow's scheduled run also starts a clock when none is running (scripts/ensure_clock.sh).
 
 on:
   schedule:
@@ -31,25 +34,19 @@ jobs:
       - name: Stand aside if a clock is already running
         id: check
         run: |
-          # The oldest running clock wins. A successor ignores its own predecessor (still finishing when it starts:
-          # on 2026-10-30 the chain died when successors stood aside for it), but stands aside for any other older
-          # clock - on 2026-12-07 two chains ran side by side and every job was dispatched twice. A watchdog run
-          # stands aside for any other clock, queued ones included.
+          # The oldest running clock wins, so whatever starts clocks (the previous clock, the hourly watchdog, the
+          # restart step in the other workflows' scheduled runs) exactly one keeps ticking:
+          # * a successor ignores its own predecessor, which is still finishing when it starts (on 2026-10-30 the
+          #   chain died when successors stood aside for it), and a "watchdog" clock under 5 minutes old (one that
+          #   is only standing aside itself); any other older clock means two chains (2026-12-07) - stand aside;
+          # * a watchdog stands aside for any older clock that isn't finished.
           OLDER=$(gh api "repos/${{ github.repository }}/actions/workflows/clock.yml/runs?per_page=30" \
                   --jq "[.workflow_runs[] | select(.status != \"completed\" and .id < ${{ github.run_id }})
-                        | select(.event != \"schedule\" or (now - (.created_at | fromdateiso8601)) > 300) | .id] | join(\" \")")
-          # (a watchdog that is itself only standing aside lives for seconds: it doesn't count)
-          PRED="${{ inputs.predecessor }}"
-          if [ "${{ inputs.successor }}" = "true" ]; then
-            if [ -n "$PRED" ]; then N=$(echo $OLDER | tr ' ' '\n' | { grep -vx -e "$PRED" -e '' || true; } | wc -l); LIMIT=1
-            else N=$(echo $OLDER | wc -w); LIMIT=2; fi      # started by an older clock that doesn't pass its id
-          else
-            N=$(gh api "repos/${{ github.repository }}/actions/workflows/clock.yml/runs?per_page=30" \
-                --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != ${{ github.run_id }})] | length")
-            LIMIT=1
-          fi
-          echo "other clocks: older=[$OLDER] predecessor=[$PRED] counted=$N limit=$LIMIT"
-          if [ "${N:-0}" -ge "$LIMIT" ]; then echo "another clock is running - standing aside"; echo "run=false" >> "$GITHUB_OUTPUT"
+                        | select(\"${{ inputs.successor }}\" != \"true\" or (.display_title | test(\"watchdog\") | not)
+                                 or (now - (.created_at | fromdateiso8601)) > 300)
+                        | .id | tostring] | map(select(. != \"${{ inputs.predecessor }}\")) | join(\" \")")
+          echo "older clocks still running: [$OLDER]"
+          if [ -n "$OLDER" ]; then echo "another clock is running - standing aside"; echo "run=false" >> "$GITHUB_OUTPUT"
           else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.check.outputs.run == 'true'

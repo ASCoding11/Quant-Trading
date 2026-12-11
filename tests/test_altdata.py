@@ -180,3 +180,56 @@ def test_every_signal_has_its_sources_registered():
 
     for s in ALT_SIGNALS.values():
         assert set(s.sources) <= set(SOURCES), s.name
+
+
+# ----------------------------------------------------------------------------- models
+def test_alt_models_walk_forward_and_choice(market, cfg, tmp_path):
+    from qtrade.research import alt_models as am
+
+    md, _ = market
+    ctx = FeatureContext(md, cfg)
+    cfg.data.cache_dir = str(tmp_path)                 # no fundamentals, no insider cache: SEC signals only
+    res = am.run(md, ctx, tmp_path / "out", cfg, data=_fake_data(md), with_gbm=False)
+    tab = pd.read_csv(tmp_path / "out" / "altmodels.csv")
+    assert res["variants"] == len(tab) and {"equal_all", "ic_weighted", "ridge_1"} <= set(tab["model"])
+    assert (tmp_path / "out" / "altmodels.md").exists()
+    best = am.choose(tab)
+    assert best is None or best["days_1st"] >= am.MIN_LIVE_DAYS
+
+
+def test_models_only_train_on_finished_months(market):
+    from qtrade.research import alt_models as am
+
+    md, _ = market
+    ctx = FeatureContext(md)
+    rng = np.random.default_rng(3)
+    sig = {f"s{i}": pd.DataFrame(rng.normal(size=md.close.shape), index=md.dates, columns=md.tickers).where(ctx.tradable)
+           for i in range(3)}
+    panel = am.monthly_panel(md, ctx, sig)
+    m = len(panel["pos"]) - 5
+    known = am.known_by(panel, m)
+    assert (panel["pos"][known] + 1 + am.HORIZON <= panel["pos"][m]).all() and m - 1 not in known
+    # changing every return after month m must leave the forecasts up to m unchanged
+    before = am.fitted_models(panel, with_gbm=False)["ridge_1"][: m + 1].copy()
+    ic_before = am.ic_weighted_model(panel, am.monthly_ic(panel))[: m + 1].copy()
+    panel2 = dict(panel, fwd=panel["fwd"].copy())
+    future = panel2["pos"] + 1 + am.HORIZON > panel2["pos"][m]
+    panel2["fwd"][future] = rng.normal(size=panel2["fwd"][future].shape)
+    after = am.fitted_models(panel2, with_gbm=False)["ridge_1"][: m + 1]
+    np.testing.assert_allclose(before, after, equal_nan=True)
+    np.testing.assert_allclose(ic_before, am.ic_weighted_model(panel2, am.monthly_ic(panel2))[: m + 1], equal_nan=True)
+
+
+def test_book_trades_only_at_month_ends(market):
+    from qtrade.research import alt_models as am
+
+    md, _ = market
+    ctx = FeatureContext(md)
+    sig = {"a": md.close.pct_change(20).where(ctx.tradable), "b": md.close.pct_change(60).where(ctx.tradable)}
+    panel = am.monthly_panel(md, ctx, sig)
+    score = am._shape(panel["X"][:, :, 0], "quintile")
+    r1 = (md.open.shift(-2) / md.open.shift(-1) - 1).to_numpy()
+    d = am.book_returns(score, panel, r1, np.full(r1.shape, 1e-4), len(md.dates))
+    traded = np.nonzero(d["turnover"].to_numpy() > 0)[0]
+    assert set(traded) <= set(panel["pos"])
+    assert d["exposure"].max() <= 1 + 1e-9

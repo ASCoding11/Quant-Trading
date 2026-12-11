@@ -193,6 +193,9 @@ def main(argv=None):
                 from .survivorship import run
 
                 summary[task] = run(md, out, cfg)
+            elif task == "altmodels":
+                from .alt_models import run
+                summary[task] = run(md, ctx, out, cfg)
             elif task == "hmm":
                 from .hmm_eval import run
                 summary[task] = run(md, ctx, out, cfg)

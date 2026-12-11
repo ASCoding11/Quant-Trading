@@ -1,0 +1,97 @@
+name: altdata
+
+# Alternative public data (qtrade/altdata): downloads SEC filing indexes,
+# 10-K/10-Q text similarity and insider trades in resumable, time-budgeted
+# chunks, saves them to the encrypted "data" release, then scores every
+# alternative-data signal as a monthly-rebalanced book after costs.
+# The first full download of filing text takes several runs (about 80k
+# documents at the SEC's 10 requests/second); each run picks up where the
+# last stopped. Results go to research/altdata/ on the "results" branch.
+#
+# Needs the SEC_USER_AGENT and DATA_KEY secrets (see fundamentals-data.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Comma list of sources to update (blank = all, 'none' = only score)"
+        default: ""
+      budget_min:
+        description: "Minutes per source before stopping (the job has ~5.5 hours in total)"
+        default: "150"
+  schedule:
+    - cron: "0 12 3 * *"   # 3rd of each month, after fundamentals-data
+
+permissions:
+  contents: write
+
+concurrency:
+  group: altdata
+  cancel-in-progress: false
+
+jobs:
+  altdata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DATA_KEY: ${{ secrets.DATA_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore price cache
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: prices-1000-15-2000-01-01-altdata-${{ github.run_id }}
+          restore-keys: prices-1000-15-2000-01-01-
+      - name: Select universe
+        run: '[ -f data/universe.csv ] || python -m qtrade universe'
+      - name: Restore earlier downloads
+        run: |
+          source scripts/datastore.sh
+          fetch_dataset altdata altdata || echo "no altdata dataset yet"
+      - name: Download / update sources
+        if: inputs.sources != 'none'
+        run: |
+          SOURCES="${{ inputs.sources }}"
+          python -m qtrade.altdata fetch ${SOURCES:+--sources "$SOURCES"} --budget-min "${{ inputs.budget_min || '150' }}"
+      - name: Save downloads to the release
+        if: always() && inputs.sources != 'none'
+        run: |
+          source scripts/datastore.sh
+          save_dataset altdata altdata
+      - name: Score signals
+        run: |
+          set -o pipefail
+          mkdir -p reports/altdata
+          python -m qtrade.altdata score --out reports/altdata 2>&1 | tee reports/altdata/run.log
+          cat reports/altdata/altdata.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish to the results branch
+        if: always() && hashFiles('reports/altdata/**') != ''
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          RUN_DIR="research/altdata/$(date -u +%Y-%m-%d_%H%M)_${GITHUB_SHA::7}"
+          RES=$(mktemp -d)
+          for attempt in 1 2 3 4 5; do
+            rm -rf "$RES"; mkdir -p "$RES"; cd "$RES"; git init -q
+            git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+            if git fetch -q --depth 1 origin results; then git checkout -q -B results FETCH_HEAD; else git checkout -q --orphan results; fi
+            mkdir -p "$RUN_DIR" research/altdata/latest
+            cp -r "$GITHUB_WORKSPACE/reports/altdata/." "$RUN_DIR/"
+            cp -r "$GITHUB_WORKSPACE/reports/altdata/." research/altdata/latest/
+            git add -A && git commit -q -m "altdata run ${GITHUB_SHA::7} (run ${{ github.run_id }})"
+            if git push -q origin results; then echo "published $RUN_DIR"; break; fi
+            sleep $((attempt * 15))
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: altdata
+          path: reports/altdata

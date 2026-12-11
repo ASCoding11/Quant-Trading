@@ -68,6 +68,15 @@ class SecClient:
         self.calls = 0
 
     def get_json(self, url: str):
+        r = self._get(url)
+        return None if r is None else r.json()
+
+    def get_text(self, url: str) -> str | None:
+        """A filing document (HTML or plain text) as text; None if it does not exist."""
+        r = self._get(url)
+        return None if r is None else r.text
+
+    def _get(self, url: str):
         for attempt in range(6):
             wait = self.min_gap - (time.monotonic() - self._last)
             if wait > 0:
@@ -76,7 +85,7 @@ class SecClient:
             r = self.session.get(url, timeout=60)
             self.calls += 1
             if r.status_code == 200:
-                return r.json()
+                return r
             if r.status_code == 404:
                 return None
             if r.status_code == 403:

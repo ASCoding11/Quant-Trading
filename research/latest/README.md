@@ -1,5 +1,81 @@
 # Research results
 
+## Slow models on public data (fundamentals, insiders, SEC filings)
+
+27 signals in 3 families (fundamental, insider, sec_events); 9 models x 8 portfolio shapes = 72 variants. Monthly rebalance, next-open fills, spread + slippage charged. '1st' = 2006-2014 (chooses), '2nd' = 2015-2026 (checks). Sharpe is measured only over days a variant holds positions.
+
+**Chosen on 2006-2014 alone:** `equal_fundamental|all|zscore|beta-neutral`: net Sharpe 0.71 in the first period (1429 trading days), **0.22 in 2015-2026**.
+
+For scale: the median variant's net Sharpe is 0.12 / 0.14, and the top five by first-period Sharpe average 0.60 / 0.04. The best second-period Sharpe of any variant is 0.36, but picking it would be choosing after seeing the answer.
+
+Top ten by first-period net Sharpe:
+
+| variant                                          |   days_1st |   net_sharpe_1st |   net_sharpe_2nd |   gross_sharpe_2nd |   net_ret_2nd |   vol_2nd |   max_dd_2nd |   turnover_yr_2nd |   beta_2nd |   ic_1st |   ic_2nd |
+|:-------------------------------------------------|-----------:|-----------------:|-----------------:|-------------------:|--------------:|----------:|-------------:|------------------:|-----------:|---------:|---------:|
+| equal_fundamental|all|zscore|beta-neutral        |       1429 |            0.711 |            0.222 |              0.349 |         0.006 |     0.025 |       -0.067 |             4.475 |     -0.011 |    0.022 |    0.009 |
+| equal_all|all|zscore|dollar-neutral              |       2265 |            0.605 |           -0.039 |              0.195 |        -0.001 |     0.024 |       -0.109 |             8.109 |      0.018 |    0.019 |    0.005 |
+| equal_fundamental|top300|zscore|beta-neutral     |       1429 |            0.569 |            0.205 |              0.267 |         0.007 |     0.035 |       -0.109 |             5.697 |     -0.016 |    0.022 |    0.009 |
+| equal_all|all|zscore|beta-neutral                |       2265 |            0.553 |           -0.286 |             -0.004 |        -0.006 |     0.02  |       -0.111 |             8.142 |      0.001 |    0.019 |    0.005 |
+| equal_all|all|quintile|dollar-neutral            |       2265 |            0.548 |            0.1   |              0.328 |         0.003 |     0.027 |       -0.099 |             8.954 |      0.02  |    0.019 |    0.005 |
+| equal_all|all|quintile|beta-neutral              |       2265 |            0.427 |           -0.112 |              0.162 |        -0.003 |     0.023 |       -0.093 |             9.016 |      0.001 |    0.019 |    0.005 |
+| equal_all|top300|quintile|dollar-neutral         |       2265 |            0.397 |            0.187 |              0.291 |         0.007 |     0.036 |       -0.096 |             9.921 |      0.018 |    0.019 |    0.005 |
+| equal_fundamental|top300|quintile|dollar-neutral |       1429 |            0.387 |            0.344 |              0.402 |         0.014 |     0.04  |       -0.074 |             6.061 |      0.005 |    0.022 |    0.009 |
+| equal_fundamental|top300|zscore|dollar-neutral   |       1429 |            0.369 |            0.212 |              0.27  |         0.008 |     0.037 |       -0.089 |             5.639 |     -0.001 |    0.022 |    0.009 |
+| equal_fundamental|all|zscore|dollar-neutral      |       1429 |            0.36  |            0.191 |              0.301 |         0.005 |     0.029 |       -0.069 |             4.416 |      0.002 |    0.022 |    0.009 |
+
+With the reversal book in 2015-2026 (2966 days): correlation -0.01; Sharpe 0.26 (this model), 0.16 (reversal), 0.30 (equal-risk blend; volatilities measured in-sample).
+
+Every model, plain version (all stocks, z-score weights, dollar-neutral):
+
+| variant                                     |   days_1st |   net_sharpe_1st |   net_sharpe_2nd |   gross_sharpe_2nd |   net_ret_2nd |   vol_2nd |   max_dd_2nd |   turnover_yr_2nd |   beta_2nd |   ic_1st |   ic_2nd |
+|:--------------------------------------------|-----------:|-----------------:|-----------------:|-------------------:|--------------:|----------:|-------------:|------------------:|-----------:|---------:|---------:|
+| equal_fundamental|all|zscore|dollar-neutral |       1429 |            0.36  |            0.191 |              0.301 |         0.005 |     0.029 |       -0.069 |             4.416 |      0.002 |    0.022 |    0.009 |
+| equal_insider|all|zscore|dollar-neutral     |       2246 |            0.292 |           -0.211 |             -0.107 |        -0.01  |     0.047 |       -0.194 |             6.552 |      0.038 |    0.003 |    0.003 |
+| equal_sec_events|all|zscore|dollar-neutral  |       2265 |           -0.053 |           -0.187 |              0.261 |        -0.003 |     0.016 |       -0.081 |            10.252 |      0.003 |    0.012 |    0.003 |
+| equal_all|all|zscore|dollar-neutral         |       2265 |            0.605 |           -0.039 |              0.195 |        -0.001 |     0.024 |       -0.109 |             8.109 |      0.018 |    0.019 |    0.005 |
+| ic_weighted|all|zscore|dollar-neutral       |       2265 |            0.058 |            0.073 |              0.235 |         0.003 |     0.039 |       -0.107 |             9.227 |     -0.018 |    0.011 |    0.002 |
+| ridge_0.1|all|zscore|dollar-neutral         |       2265 |            0.166 |            0.222 |              0.32  |         0.008 |     0.038 |       -0.103 |             5.265 |      0.008 |    0.009 |    0.004 |
+| ridge_1|all|zscore|dollar-neutral           |       2265 |            0.142 |            0.14  |              0.225 |         0.006 |     0.044 |       -0.128 |             5.3   |     -0     |    0.011 |    0.003 |
+| ridge_10|all|zscore|dollar-neutral          |       2265 |            0.142 |            0.117 |              0.192 |         0.006 |     0.048 |       -0.147 |             5.111 |     -0.008 |    0.012 |    0.003 |
+| gbm|all|zscore|dollar-neutral               |       2265 |            0.157 |            0.116 |              0.24  |         0.005 |     0.043 |       -0.134 |             7.519 |      0.009 |    0.006 |    0.001 |
+
+Per-signal scorecard: `altdata.md`. All variants: `altmodels.csv`.
+
+
+# Alternative-data signals
+
+Monthly-rebalanced, dollar-neutral books, traded at the next open with spread + slippage. '1st' = 2006-2014 (chooses), '2nd' = 2015-2026 (checks). IC at 21 and 63 trading days; t-stats corrected for overlapping returns. Correlations are with existing price signals.
+
+| signal                | family      |   coverage |   ic21_1st |   ic21_2nd |   t21_1st |   t21_2nd |   ic63_1st |   ic63_2nd |   gross_sharpe_1st |   gross_sharpe_2nd |   net_sharpe_1st |   net_sharpe_2nd |   turnover_yr_2nd |   corr_mom_12_1 |   corr_rev_5d |   corr_size_proxy |   corr_low_vol |
+|:----------------------|:------------|-----------:|-----------:|-----------:|----------:|----------:|-----------:|-----------:|-------------------:|-------------------:|-----------------:|-----------------:|------------------:|----------------:|--------------:|------------------:|---------------:|
+| earnings_yield        | fundamental |      0.655 |     -0.002 |      0.002 |    -0.172 |     0.227 |     -0.003 |      0.008 |             -0.492 |             -0.351 |           -0.534 |           -0.382 |             2.284 |          -0.144 |         0.031 |            -0.055 |          0.134 |
+| book_to_market        | fundamental |      0.661 |     -0.008 |     -0.004 |    -0.692 |    -0.302 |     -0.014 |     -0.001 |             -0.06  |              0.134 |           -0.09  |            0.115 |             1.608 |          -0.25  |         0.045 |             0.155 |         -0.11  |
+| gross_prof            | fundamental |      0.35  |      0.001 |      0.001 |     0.068 |     0.155 |     -0.005 |      0.003 |              0.17  |              0.147 |            0.139 |            0.13  |             0.882 |           0.002 |        -0.003 |            -0.047 |          0.002 |
+| asset_growth          | fundamental |      0.673 |      0.006 |     -0.008 |     0.752 |    -1.136 |      0.01  |     -0.009 |             -0.108 |             -0.284 |           -0.163 |           -0.333 |             2.638 |          -0.094 |         0.002 |             0.01  |          0.096 |
+| accruals              | fundamental |      0.641 |      0.016 |     -0     |     2.3   |    -0.005 |      0.023 |     -0.004 |              0.497 |              0.448 |            0.453 |            0.411 |             1.603 |           0.021 |        -0.006 |            -0.043 |         -0.135 |
+| sue                   | fundamental |      0.535 |      0.006 |      0.003 |     1.117 |     0.386 |      0.007 |      0.001 |             -0.008 |             -0.06  |           -0.084 |           -0.184 |             7.195 |           0.23  |        -0.012 |            -0.03  |          0.061 |
+| ear                   | fundamental |      0.572 |      0.006 |      0.001 |     0.854 |     0.162 |     -0.002 |     -0.005 |              0.679 |              0.032 |            0.553 |           -0.136 |             7.734 |           0.136 |        -0.066 |             0.026 |         -0.015 |
+| earnings_growth       | fundamental |      0.62  |     -0.011 |     -0.002 |    -1.247 |    -0.367 |     -0.022 |     -0.006 |             -0.306 |             -0.224 |           -0.352 |           -0.271 |             2.429 |           0.048 |         0.002 |            -0.016 |         -0.001 |
+| revenue_growth        | fundamental |      0.465 |     -0.003 |      0     |    -0.385 |     0.034 |     -0.007 |     -0.002 |             -0.325 |             -0.205 |           -0.355 |           -0.239 |             1.933 |           0.033 |         0.001 |            -0.019 |         -0.071 |
+| roe                   | fundamental |      0.623 |      0.007 |      0.007 |     0.752 |     0.975 |      0.015 |      0.011 |              0.045 |             -0.154 |            0.012 |           -0.178 |             1.579 |           0.018 |        -0.003 |            -0.199 |          0.158 |
+| low_leverage          | fundamental |      0.502 |      0.003 |     -0.007 |     0.375 |    -0.879 |      0.007 |     -0.015 |              0.064 |             -0.028 |            0.036 |           -0.043 |             0.713 |           0.018 |         0.001 |             0.093 |         -0.104 |
+| net_buyback           | fundamental |      0.646 |      0.015 |      0.011 |     1.618 |     1.505 |      0.024 |      0.019 |              0.408 |              0.076 |            0.353 |            0.03  |             2.26  |          -0.047 |        -0.002 |            -0.043 |          0.061 |
+| rd_intensity          | fundamental |      0.256 |      0.006 |      0.011 |     0.865 |     1.797 |      0.007 |      0.017 |              0.524 |              0.779 |            0.502 |            0.77  |             0.738 |           0.074 |        -0.012 |            -0.021 |         -0.302 |
+| cash_ratio            | fundamental |      0.688 |      0.004 |      0.013 |     0.286 |     1.387 |      0.005 |      0.02  |              0.006 |              0.557 |           -0.032 |            0.534 |             1.453 |           0.085 |        -0.008 |             0.012 |         -0.247 |
+| sue_revision          | fundamental |      0.429 |     -0.001 |      0.003 |    -0.299 |     0.878 |      0.001 |      0.008 |             -0.051 |             -0.007 |           -0.144 |           -0.235 |            10.043 |           0.035 |        -0.008 |             0.003 |          0.001 |
+| filing_delay          | fundamental |      0     |     -0.006 |      0.001 |    -0.627 |     0.205 |     -0.013 |     -0.007 |             -0.237 |              0.006 |           -0.257 |           -0.007 |             1.761 |         nan     |       nan     |           nan     |        nan     |
+| insider_net_buy       | insider     |      0.858 |      0.004 |     -0.002 |     0.455 |    -0.274 |      0.009 |     -0.002 |              0.253 |             -0.462 |            0.088 |           -0.571 |             5.04  |          -0.156 |         0.002 |            -0.123 |         -0.004 |
+| insider_cluster_buy   | insider     |      0.857 |      0.002 |      0.005 |     0.372 |     1.046 |      0.007 |      0.008 |              0.322 |              0.212 |            0.217 |            0.126 |             4.09  |          -0.103 |        -0.004 |             0.011 |         -0.068 |
+| insider_opportunistic | insider     |      0.706 |      0.009 |     -0.004 |     1.117 |    -0.562 |      0.015 |     -0     |              0.565 |             -0.177 |            0.441 |           -0.282 |             4.577 |          -0.122 |         0.001 |            -0.095 |         -0.035 |
+| late_filing_notice    | sec_events  |      0.344 |     -0.008 |      0.007 |    -0.758 |     1.227 |     -0.003 |      0.013 |              0.026 |              0.209 |           -0.016 |            0.139 |             2.485 |           0.035 |         0.003 |            -0.06  |          0.079 |
+| equity_issuance       | sec_events  |      0.97  |     -0     |      0.005 |    -0.037 |     1.195 |      0     |      0.006 |             -0.111 |              0.391 |           -0.191 |            0.327 |             1.669 |          -0.002 |        -0.002 |             0.12  |         -0.024 |
+| activist_13d          | sec_events  |      0.97  |     -0.002 |     -0.003 |    -0.501 |    -0.869 |     -0.005 |     -0.004 |             -0.155 |              0.074 |           -0.222 |            0.033 |             2.623 |          -0.024 |         0     |            -0.079 |         -0.021 |
+| exec_departure        | sec_events  |      0.894 |      0.009 |     -0     |     2.448 |    -0.003 |      0.011 |      0     |              0.7   |             -0.15  |            0.368 |           -0.466 |             6.377 |           0.051 |        -0.003 |             0.077 |          0.035 |
+| accounting_red_flag   | sec_events  |      0.891 |     -0.003 |      0.001 |    -0.66  |     0.169 |     -0.003 |      0.001 |             -0.529 |             -0.476 |           -0.587 |           -0.509 |             1.647 |          -0.009 |         0.002 |            -0.046 |          0.056 |
+| distress_8k           | sec_events  |      0.829 |     -0.002 |      0.005 |    -0.521 |     1.561 |     -0.004 |      0.007 |             -0.354 |              0.291 |           -0.407 |            0.26  |             1.751 |           0.003 |        -0     |            -0.019 |          0.037 |
+| sec_comment_letters   | sec_events  |      0.89  |      0.005 |      0.003 |     1.121 |     0.918 |      0.011 |      0.008 |              0.248 |              0.197 |            0.135 |            0.117 |             1.803 |           0.018 |        -0.002 |             0.141 |          0.017 |
+| abnormal_8k           | sec_events  |      0.97  |      0.013 |      0.002 |     3.314 |     0.559 |      0.006 |      0.001 |              0.995 |              0.177 |            0.188 |           -0.563 |            17.587 |           0.005 |         0.001 |            -0.007 |          0.026 |
+
 ## Data quality
 
 Bars removed as bad prints: 0

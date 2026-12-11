@@ -1,22 +1,9 @@
 {
-  "altmodels": {
-    "signals": 27,
-    "variants": 72,
-    "fetched": {
-      "sec_filings": {
-        "downloaded": 1000,
-        "up_to_date": 0,
-        "no_cik": 0,
-        "api_calls": 2438
-      },
-      "sec_insider": {
-        "transactions": 3452387
-      }
-    },
-    "chosen": "equal_fundamental|all|zscore|beta-neutral",
-    "net_sharpe_1st": 0.7109126422267443,
-    "net_sharpe_2nd": 0.22243953251962242,
-    "blend_sharpe_2nd": 0.2961637006911225,
-    "scorecard_signals": 27
+  "newslinks": {
+    "articles": 798817,
+    "features": 12,
+    "chosen": "news_peer_gap_5d",
+    "net_sharpe_A": 0.23761975231344423,
+    "net_sharpe_B": -0.12026430291496086
   }
 }

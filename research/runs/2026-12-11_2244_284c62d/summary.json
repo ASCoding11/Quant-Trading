@@ -1,0 +1,9 @@
+{
+  "newslinks": {
+    "articles": 798817,
+    "features": 12,
+    "chosen": "news_peer_gap_5d",
+    "net_sharpe_A": 0.23761975231344423,
+    "net_sharpe_B": -0.12026430291496086
+  }
+}

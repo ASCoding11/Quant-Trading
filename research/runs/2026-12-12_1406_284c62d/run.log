@@ -1,0 +1,13 @@
+14:02:26 INFO    qtrade | using cached prices (1000 tickers, through 2026-12-11)
+14:02:27 INFO    qtrade | research task: newslinks
+14:02:33 INFO    qtrade | newslinks: 798817 articles, 152355 naming 2-6 companies
+14:03:00 INFO    qtrade | factor model: 311 refits, 15 factors
+{
+ "newslinks": {
+  "articles": 798817,
+  "features": 17,
+  "chosen": "news_peer_gap_5d",
+  "net_sharpe_A": 0.23761975231344423,
+  "net_sharpe_B": -0.12026430291496086
+ }
+}

@@ -45,6 +45,39 @@ Links between stocks from articles that name them together, and links between ne
 | news_peer_gap_5d       | next_5d  |           311.6 |  0.015  |  2.4722 |  0.0121 |  1.7607 |       19.7172 |       14.4614 |
 | news_peer_gap_5d       | next_20d |           311.6 |  0.0143 |  1.3167 |  0.0041 |  0.3255 |       38.1768 |       11.3697 |
 
+### Source-to-source features
+
+| feature              | target   |   names_per_day |    ic_A |     t_A |    ic_B |     t_B |   spread_bp_A |   spread_bp_B |
+|:---------------------|:---------|----------------:|--------:|--------:|--------:|--------:|--------------:|--------------:|
+| sources_spiking      | next_1d  |            11.1 | -0.0052 | -2.2738 | -0.0004 | -0.2113 |      nan      |      nan      |
+| sources_spiking      | next_5d  |            11.1 | -0.006  | -1.2115 |  0.0028 |  0.7201 |      nan      |      nan      |
+| sources_spiking      | next_20d |            11.1 | -0.006  | -0.6165 |  0.0038 |  0.4803 |      nan      |      nan      |
+| multi_source_spike   | next_1d  |             0.2 | -0.0117 | -3.0085 |  0.0007 |  0.2339 |      -36.453  |        5.1505 |
+| multi_source_spike   | next_5d  |             0.2 | -0.0147 | -1.8007 |  0.0013 |  0.2035 |      -88.8383 |       -0.559  |
+| multi_source_spike   | next_20d |             0.2 | -0.0116 | -0.735  | -0.0016 | -0.1356 |     -139.695  |      -32.6137 |
+| benzinga_only_spike  | next_1d  |             9.3 | -0.005  | -2.1195 |  0.0002 |  0.0865 |       -2.1801 |        0.6042 |
+| benzinga_only_spike  | next_5d  |             9.3 | -0.0049 | -0.946  |  0.0031 |  0.7827 |       -7.9359 |        6.253  |
+| benzinga_only_spike  | next_20d |             9.3 | -0.0062 | -0.624  |  0.0047 |  0.5794 |      -21.5963 |       14.8339 |
+| crowd_only_spike     | next_1d  |             1.6 | -0.0006 | -0.281  | -0.0017 | -0.9701 |       -0.8218 |       -3.6206 |
+| crowd_only_spike     | next_5d  |             1.6 | -0.0003 | -0.0742 | -0.0003 | -0.0828 |       -0.0445 |       -4.3876 |
+| crowd_only_spike     | next_20d |             1.6 |  0.0014 |  0.1432 | -0.0009 | -0.1212 |       11.6253 |       -7.0273 |
+| attention_dispersion | next_1d  |           101.2 | -0.001  | -0.3882 |  0.0001 |  0.0588 |        0.2627 |       -0.1492 |
+| attention_dispersion | next_5d  |           101.2 |  0.001  |  0.1804 |  0.0039 |  0.8446 |       -1.5455 |        6.0341 |
+| attention_dispersion | next_20d |           101.2 |  0.0037 |  0.3497 |  0.0044 |  0.501  |       -1.24   |       17.3828 |
+
+### Which source moves first
+
+Correlation of the leader's abnormal attention on day d with the follower's on day d+k (columns are k). A row that peaks at k > 0 means the leader reacts first.
+
+|                             |    -5 |    -4 |    -3 |    -2 |    -1 |     0 |     1 |     2 |     3 |     4 |     5 |
+|:----------------------------|------:|------:|------:|------:|------:|------:|------:|------:|------:|------:|------:|
+| ('benzinga', 'hacker_news') | 0.024 | 0.022 | 0.024 | 0.028 | 0.032 | 0.041 | 0.029 | 0.025 | 0.024 | 0.023 | 0.022 |
+| ('benzinga', 'wikipedia')   | 0.005 | 0.005 | 0.005 | 0.009 | 0.009 | 0.011 | 0.014 | 0.008 | 0.01  | 0.009 | 0.007 |
+| ('hacker_news', 'benzinga') | 0.022 | 0.023 | 0.024 | 0.025 | 0.029 | 0.041 | 0.032 | 0.028 | 0.024 | 0.022 | 0.024 |
+| ('wikipedia', 'benzinga')   | 0.007 | 0.009 | 0.01  | 0.008 | 0.014 | 0.011 | 0.009 | 0.009 | 0.005 | 0.005 | 0.005 |
+
+Pairs that peak at a positive lag: benzinga leads wikipedia by 1d (0.014).
+
 ### Books after costs
 
 Daily dollar-neutral books on a 5-day-smoothed signal, only for features with |t| >= 2 at 5 days in A, in the direction found in A.

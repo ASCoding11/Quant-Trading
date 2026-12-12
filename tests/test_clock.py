@@ -85,3 +85,10 @@ def test_dispatch_gives_up_after_max_tries(monkeypatch):
     monkeypatch.setattr(C, "dispatch", lambda job, repo, ref: calls.append(job.workflow) or False)
     C.run(30 * 30 / 3600, "o/r", "main")
     assert calls.count("auction-sheet.yml") == C.MAX_TRIES
+
+
+def test_weekly_review_is_due_on_saturdays_only():
+    j = _job("weekly-review.yml")
+    assert C.due(j, pd.Timestamp("2026-12-12 14:30", tz="UTC")) == ["weekly-review.yml|{}|2026-12-12 14:17"]
+    assert C.due(j, pd.Timestamp("2026-12-11 14:30", tz="UTC")) == []          # Friday
+    assert C.due(j, pd.Timestamp("2026-12-13 14:30", tz="UTC")) == []          # Sunday

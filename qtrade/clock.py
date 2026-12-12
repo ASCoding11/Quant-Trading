@@ -28,6 +28,7 @@ class Job:
     tz: str                      # the clock the times are in
     times: tuple                 # "HH:MM" - dispatch once at (or soon after) each
     weekdays: bool = True        # Monday-Friday only
+    days: tuple = ()             # if set, only these weekdays (0 = Monday ... 5 = Saturday)
     inputs: tuple = ()           # (key, value) pairs for workflow_dispatch
     window_min: int = 25         # still dispatch if the clock was down at the exact minute
     dedupe: bool = True          # skip the slot if a dispatched run of it already started since the slot time
@@ -46,13 +47,15 @@ JOBS = [
     Job("crm-sheet.yml", NY, ("17:20",), window_min=300),       # $0 CRM satellite tracker (marks at the close)
     Job("sentiment-sheet.yml", NY, ("17:35",), window_min=300),  # $0 news sentiment tracker (open -> close)
     Job("hoard-archive.yml", "UTC", ("07:15",), weekdays=False, inputs=(("job", "archive"),), window_min=300),
+    # Saturday review of the book; GitHub skipped its own cron on 2026-12-05 and 2026-12-12
+    Job("weekly-review.yml", "UTC", ("14:17",), weekdays=False, days=(5,), window_min=300),
 ]
 
 
 def due(job: Job, now_utc: pd.Timestamp) -> list[str]:
     """Slot keys (date + time in the job's clock) that are due at ``now_utc``."""
     now = now_utc.tz_convert(job.tz)
-    if job.weekdays and now.weekday() >= 5:
+    if (job.weekdays and now.weekday() >= 5) or (job.days and now.weekday() not in job.days):
         return []
     out = []
     for hhmm in job.times:

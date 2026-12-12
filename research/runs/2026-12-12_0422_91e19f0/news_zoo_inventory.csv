@@ -1,0 +1,8 @@
+dataset,rows,columns,first,last,megabytes
+gdelt_theme_timelinetone,3583,3,2017-01-01,2026-12-10,0.1
+gdelt_theme_timelinevolraw,3583,32,2017-01-01,2026-12-10,0.5
+gdelt_total_articles,3583,1,2017-01-01,2026-12-10,0.1
+hn_stories,544959,6,,,33.6
+sec_filings,1736455,4,,,23.9
+sec_phrase_hits,496092,6,,,8.7
+wiki_extra_pageviews,4181,134,2015-07-01,2026-12-10,0.7

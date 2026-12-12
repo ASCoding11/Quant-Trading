@@ -19,6 +19,7 @@ import pandas as pd
 from .utils import LOG, setup_logging
 
 NY = "America/New_York"
+MAX_TRIES = 10                   # attempts per slot, one per 30-second poll
 
 
 @dataclass(frozen=True)
@@ -88,6 +89,7 @@ def dispatch(job: Job, repo: str, ref: str) -> bool:
 def run(hours: float, repo: str, ref: str, dry_run: bool = False) -> list[str]:
     end = time.time() + hours * 3600
     done: set[str] = set()
+    tries: dict[str, int] = {}
     fired = []
     while time.time() < end:
         now = pd.Timestamp.now(tz="UTC")
@@ -95,12 +97,17 @@ def run(hours: float, repo: str, ref: str, dry_run: bool = False) -> list[str]:
             for key in due(job, now):
                 if key in done:
                     continue
-                done.add(key)
+                # a dispatch that failed (2026-12-11: GitHub answered HTTP 500 and the ADR book never ran) is tried
+                # again at the next polls; the dedupe check catches a "failed" dispatch that started a run after all
                 if not dry_run and job.dedupe and already_dispatched(job, repo, slot_time(key, job.tz)):
+                    done.add(key)
                     LOG.info("clock: %s already dispatched - skipped", key)
                     continue
                 ok = True if dry_run else dispatch(job, repo, ref)
-                fired.append(f"{now:%H:%M}Z {key} {'ok' if ok else 'FAILED'}")
+                tries[key] = tries.get(key, 0) + 1
+                if ok or tries[key] >= MAX_TRIES:
+                    done.add(key)
+                fired.append(f"{now:%H:%M}Z {key} {'ok' if ok else f'FAILED (try {tries[key]} of {MAX_TRIES})'}")
                 LOG.info("clock: %s", fired[-1])
         time.sleep(30)
     return fired

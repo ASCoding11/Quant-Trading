@@ -58,3 +58,30 @@ def test_slot_already_dispatched_by_another_clock_is_skipped(monkeypatch):
 def test_hft_shadow_is_never_deduped():
     assert _job("hft-shadow.yml").dedupe is False
     assert C.slot_time("flip-sleeve.yml|{}|2026-10-26 15:45", C.NY) == pd.Timestamp("2026-10-26 19:45", tz="UTC")
+
+
+def test_failed_dispatch_is_retried(monkeypatch):
+    """2026-12-11: GitHub answered HTTP 500 to the auction-sheet dispatch and the clock never tried again."""
+    times = iter([pd.Timestamp("2026-12-11 21:55", tz="UTC") + pd.Timedelta(seconds=30 * i) for i in range(20)])
+    clock = {"t": 0.0}
+    monkeypatch.setattr(C.pd.Timestamp, "now", staticmethod(lambda tz=None: next(times)))
+    monkeypatch.setattr(C.time, "time", lambda: clock["t"])
+    monkeypatch.setattr(C.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + 30))
+    monkeypatch.setattr(C, "already_dispatched", lambda job, repo, since: False)
+    calls = []
+    monkeypatch.setattr(C, "dispatch", lambda job, repo, ref: calls.append(job.workflow) or calls.count(job.workflow) >= 3)
+    C.run(5 * 30 / 3600, "o/r", "main")
+    assert calls.count("auction-sheet.yml") == 3          # failed twice, then succeeded - and not again
+
+
+def test_dispatch_gives_up_after_max_tries(monkeypatch):
+    times = iter([pd.Timestamp("2026-12-11 21:55", tz="UTC") + pd.Timedelta(seconds=30 * i) for i in range(40)])
+    clock = {"t": 0.0}
+    monkeypatch.setattr(C.pd.Timestamp, "now", staticmethod(lambda tz=None: next(times)))
+    monkeypatch.setattr(C.time, "time", lambda: clock["t"])
+    monkeypatch.setattr(C.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + 30))
+    monkeypatch.setattr(C, "already_dispatched", lambda job, repo, since: False)
+    calls = []
+    monkeypatch.setattr(C, "dispatch", lambda job, repo, ref: calls.append(job.workflow) or False)
+    C.run(30 * 30 / 3600, "o/r", "main")
+    assert calls.count("auction-sheet.yml") == C.MAX_TRIES

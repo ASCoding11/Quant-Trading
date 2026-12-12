@@ -59,3 +59,11 @@ data, and adds its results to `research/zoo/best_correlations.csv` on the
 - [x] Ideas wave 5: news-event signals from the event study (buybacks, lawsuits, M&A, net upgrades, dividend raises, CEO changes) — in-sample by construction, judge with care
 - [x] Ideas report IC for 2015-20 and 2021-26 separately (an honest split for news signals)
 - [x] Intraday model zoo (gross edge, for direct exchange access): 20 signals x 6 models x 5 horizons on 5-minute bars, monthly walk-forward, net shown at 0.5 / 1 / 2.34 bp
+
+## Alternative public data (`qtrade/altdata`, see docs/ALTDATA.md)
+
+- [x] Framework: sources, point-in-time panel helpers, monthly-book scorecard, `altdata` workflow
+- [x] SEC filing index: late-filing notices, equity issuance, 13D activism, 8-K items (5.02, 4.01/4.02, 3.01/1.03), SEC comment letters, abnormal 8-K count
+- [x] 10-K/10-Q text similarity ("Lazy Prices"), Risk Factors similarity, filing length change
+- [x] Opportunistic vs routine insiders (Cohen, Malloy & Pomorski)
+- [ ] Next: Loughran-McDonald tone change, Friday/after-hours 8-K timing, customer links, patents, short interest (backlog in docs/ALTDATA.md)

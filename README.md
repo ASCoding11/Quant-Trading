@@ -405,11 +405,13 @@ qtrade/
   backtest/     engine, cost model, metrics (PSR/DSR), HTML report
   live/         Alpaca paper trader
   intraday/     5-minute reversal strategy: features, walk-forward model, backtest, live loop
+  altdata/      alternative public data (SEC filings, filing text, insiders): sources, signals, scorecard
   pipeline.py   data -> signals -> regimes -> forecasts
   cli.py        python -m qtrade ...
 tests/          no-look-ahead, HMM recovery, neutrality, accounting, orders
 config/         default.yaml with every parameter
 docs/MATH.md    the mathematics, step by step
+docs/ALTDATA.md alternative-data framework, how to add a dataset, idea backlog
 ```
 
 ## References

@@ -1,13 +1,104 @@
-14:02:26 INFO    qtrade | using cached prices (1000 tickers, through 2026-12-11)
-14:02:27 INFO    qtrade | research task: newslinks
-14:02:33 INFO    qtrade | newslinks: 798817 articles, 152355 naming 2-6 companies
-14:03:00 INFO    qtrade | factor model: 311 refits, 15 factors
+02:11:33 INFO    qtrade | using cached prices (997 tickers, through 2026-12-11)
+02:11:33 INFO    qtrade | research task: news
+02:12:58 INFO    qtrade | news zoo: {'gdelt_news': 4, 'hacker_news': 8, 'wikipedia': 4, 'sec_filings': 56, 'sec_phrases': 66, 'benzinga': 10, 'benzinga_headlines': 56}
+02:12:59 INFO    qtrade | news zoo: scanning gdelt_news (4 features)
+02:13:20 INFO    qtrade | news zoo: scanning hacker_news (8 features)
+02:14:06 INFO    qtrade | news zoo: scanning wikipedia (4 features)
+02:14:27 INFO    qtrade | news zoo: scanning sec_filings (56 features)
+02:19:45 INFO    qtrade | news zoo: scanning sec_phrases (66 features)
+02:25:48 INFO    qtrade | news zoo: scanning benzinga (10 features)
+02:26:45 INFO    qtrade | news zoo: scanning benzinga_headlines (56 features)
+02:31:59 ERROR   yfinance | 
+1 Failed download:
+02:31:59 ERROR   yfinance | ['^VIX3M']: OperationalError('database is locked')
+02:32:00 INFO    qtrade | downloaded 45 / 45 tickers
 {
- "newslinks": {
-  "articles": 798817,
-  "features": 17,
-  "chosen": "news_peer_gap_5d",
-  "net_sharpe_A": 0.23761975231344423,
-  "net_sharpe_B": -0.12026430291496086
+ "news": {
+  "cross_tests": 1224,
+  "cross_both_halves_t2": 198,
+  "top_tradable": [
+   {
+    "feature": "headline:buyback",
+    "target": "intraday",
+    "ic_A": 0.006,
+    "ic_B": 0.0045,
+    "t_A": 5.1719,
+    "t_B": 3.4275
+   },
+   {
+    "feature": "headline:ceo_change",
+    "target": "next_1d",
+    "ic_A": -0.005,
+    "ic_B": -0.0077,
+    "t_A": -3.1124,
+    "t_B": -4.3417
+   },
+   {
+    "feature": "headline:ceo_change",
+    "target": "intraday",
+    "ic_A": -0.005,
+    "ic_B": -0.0075,
+    "t_A": -3.072,
+    "t_B": -4.1795
+   },
+   {
+    "feature": "sec_8k_5.02",
+    "target": "intraday",
+    "ic_A": -0.0023,
+    "ic_B": -0.0072,
+    "t_A": -2.8822,
+    "t_B": -7.1971
+   },
+   {
+    "feature": "headline:buyback:last_5d",
+    "target": "intraday",
+    "ic_A": 0.0025,
+    "ic_B": 0.0031,
+    "t_A": 2.8192,
+    "t_B": 2.9139
+   },
+   {
+    "feature": "headline:buyback",
+    "target": "next_1d",
+    "ic_A": 0.005,
+    "ic_B": 0.0036,
+    "t_A": 4.397,
+    "t_B": 2.7944
+   },
+   {
+    "feature": "8k_says:tender offer:last_5d",
+    "target": "intraday",
+    "ic_A": -0.0026,
+    "ic_B": -0.0027,
+    "t_A": -2.8716,
+    "t_B": -2.7691
+   },
+   {
+    "feature": "sec_10q",
+    "target": "next_1d",
+    "ic_A": -0.0028,
+    "ic_B": -0.0035,
+    "t_A": -2.762,
+    "t_B": -2.6682
+   },
+   {
+    "feature": "sec_10q",
+    "target": "intraday",
+    "ic_A": -0.0026,
+    "ic_B": -0.0035,
+    "t_A": -2.5682,
+    "t_B": -2.5711
+   },
+   {
+    "feature": "sec_8k_5.02",
+    "target": "next_1d",
+    "ic_A": -0.0019,
+    "ic_B": -0.0063,
+    "t_A": -2.4081,
+    "t_B": -6.3826
+   }
+  ],
+  "market_tests": 28684,
+  "market_both_halves_t2": 13
  }
 }

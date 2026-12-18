@@ -1,0 +1,38 @@
+04:16:40 INFO    qtrade | downloaded 100 / 1000 tickers
+04:16:49 INFO    qtrade | downloaded 200 / 1000 tickers
+04:16:57 INFO    qtrade | downloaded 300 / 1000 tickers
+04:17:06 INFO    qtrade | downloaded 400 / 1000 tickers
+04:17:14 INFO    qtrade | downloaded 500 / 1000 tickers
+04:17:23 INFO    qtrade | downloaded 600 / 1000 tickers
+04:17:31 INFO    qtrade | downloaded 700 / 1000 tickers
+04:17:39 INFO    qtrade | downloaded 800 / 1000 tickers
+04:17:47 INFO    qtrade | downloaded 900 / 1000 tickers
+04:17:55 INFO    qtrade | downloaded 1000 / 1000 tickers
+04:17:59 INFO    qtrade | research task: more
+04:17:59 INFO    qtrade | downloaded 2 / 2 tickers
+04:18:00 INFO    qtrade | FOMC statement days: 173 (2005-02-02 00:00:00 to 2026-12-09 00:00:00)
+04:18:00 INFO    qtrade | downloaded 2 / 2 tickers
+{
+ "more": {
+  "strategies": [
+   "spy_buy_hold",
+   "spy_pre_fomc",
+   "spy_pre_holiday",
+   "spy_opex_week",
+   "spy_halloween",
+   "stock_bond_month_end",
+   "max_effect",
+   "btc_buy_hold",
+   "btc_weekend",
+   "btc_trend_20",
+   "btc_trend_50",
+   "eth_trend_20"
+  ],
+  "sleeve": [
+   "spy_pre_fomc",
+   "spy_pre_holiday",
+   "spy_halloween",
+   "stock_bond_month_end"
+  ]
+ }
+}

@@ -1,90 +1,24 @@
 {
-  "news": {
-    "cross_tests": 1224,
-    "cross_both_halves_t2": 198,
-    "top_tradable": [
-      {
-        "feature": "headline:buyback",
-        "target": "intraday",
-        "ic_A": 0.006,
-        "ic_B": 0.0045,
-        "t_A": 5.1719,
-        "t_B": 3.4275
-      },
-      {
-        "feature": "headline:ceo_change",
-        "target": "next_1d",
-        "ic_A": -0.005,
-        "ic_B": -0.0077,
-        "t_A": -3.1124,
-        "t_B": -4.3417
-      },
-      {
-        "feature": "headline:ceo_change",
-        "target": "intraday",
-        "ic_A": -0.005,
-        "ic_B": -0.0075,
-        "t_A": -3.072,
-        "t_B": -4.1795
-      },
-      {
-        "feature": "sec_8k_5.02",
-        "target": "intraday",
-        "ic_A": -0.0023,
-        "ic_B": -0.0072,
-        "t_A": -2.8822,
-        "t_B": -7.1971
-      },
-      {
-        "feature": "headline:buyback:last_5d",
-        "target": "intraday",
-        "ic_A": 0.0025,
-        "ic_B": 0.0031,
-        "t_A": 2.8192,
-        "t_B": 2.9139
-      },
-      {
-        "feature": "headline:buyback",
-        "target": "next_1d",
-        "ic_A": 0.005,
-        "ic_B": 0.0036,
-        "t_A": 4.397,
-        "t_B": 2.7944
-      },
-      {
-        "feature": "8k_says:tender offer:last_5d",
-        "target": "intraday",
-        "ic_A": -0.0026,
-        "ic_B": -0.0027,
-        "t_A": -2.8716,
-        "t_B": -2.7691
-      },
-      {
-        "feature": "sec_10q",
-        "target": "next_1d",
-        "ic_A": -0.0028,
-        "ic_B": -0.0035,
-        "t_A": -2.762,
-        "t_B": -2.6682
-      },
-      {
-        "feature": "sec_10q",
-        "target": "intraday",
-        "ic_A": -0.0026,
-        "ic_B": -0.0035,
-        "t_A": -2.5682,
-        "t_B": -2.5711
-      },
-      {
-        "feature": "sec_8k_5.02",
-        "target": "next_1d",
-        "ic_A": -0.0019,
-        "ic_B": -0.0063,
-        "t_A": -2.4081,
-        "t_B": -6.3826
-      }
+  "more": {
+    "strategies": [
+      "spy_buy_hold",
+      "spy_pre_fomc",
+      "spy_pre_holiday",
+      "spy_opex_week",
+      "spy_halloween",
+      "stock_bond_month_end",
+      "max_effect",
+      "btc_buy_hold",
+      "btc_weekend",
+      "btc_trend_20",
+      "btc_trend_50",
+      "eth_trend_20"
     ],
-    "market_tests": 28684,
-    "market_both_halves_t2": 13
+    "sleeve": [
+      "spy_pre_fomc",
+      "spy_pre_holiday",
+      "spy_halloween",
+      "stock_bond_month_end"
+    ]
   }
 }

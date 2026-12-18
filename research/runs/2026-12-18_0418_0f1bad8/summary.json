@@ -1,0 +1,24 @@
+{
+  "more": {
+    "strategies": [
+      "spy_buy_hold",
+      "spy_pre_fomc",
+      "spy_pre_holiday",
+      "spy_opex_week",
+      "spy_halloween",
+      "stock_bond_month_end",
+      "max_effect",
+      "btc_buy_hold",
+      "btc_weekend",
+      "btc_trend_20",
+      "btc_trend_50",
+      "eth_trend_20"
+    ],
+    "sleeve": [
+      "spy_pre_fomc",
+      "spy_pre_holiday",
+      "spy_halloween",
+      "stock_bond_month_end"
+    ]
+  }
+}

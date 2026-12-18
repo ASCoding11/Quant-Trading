@@ -82,6 +82,9 @@ def main(argv=None):
                 rpath = Path(cfg.data.cache_dir) / "reversal_daily.csv"
                 rev = pd.read_csv(rpath, index_col=0, parse_dates=True)["ret"] if rpath.exists() else None
                 summary[task] = run(md, ctx, out, cfg, rev)
+            elif task == "more":
+                from .more_strategies import run
+                summary[task] = run(md, ctx, out, cfg)
             elif task == "intraday":
                 from .intraday_strats import run
                 summary[task] = run(md, ctx, out, cfg)

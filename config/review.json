@@ -7,6 +7,7 @@
     "adr": 2.91,
     "foreign": 1.5,
     "foreign_hft_tracker": null,
-    "crm_tracker": null
+    "crm_tracker": null,
+    "month_end_tracker": null
   }
 }

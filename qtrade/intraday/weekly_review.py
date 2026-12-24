@@ -150,11 +150,13 @@ def review(sheet, book: dict, cfg: dict, today: str) -> list[list]:
         "foreign": daily_by_date(sheet.get("Foreign book", "A6:H5000"), 1, book.get("foreign", 1.0) or 1.0, 8),
         "foreign_hft_tracker": daily_by_date(sheet.get("Foreign HFT tracker", "A6:K100000"), 10, 10_000.0, 11),
         "crm_tracker": daily_by_date(sheet.get("CRM tracker", "A6:G5000"), 1, 10_000.0, 7),
+        "month_end_tracker": daily_by_date(sheet.get("Month-end tracker", "A6:H5000"), 1, 10_000.0, 8),
     }
     in_book = {"momentum_flip": book.get("momentum_flip", 0) > 0,
                "auction_overnight": book.get("auction", 0) > 0 and book.get("auction_overnight_weight", 1.0) > 0,
                "adr": book.get("auction", 0) > 0, "foreign": book.get("foreign", 0) > 0,
-               "foreign_hft_tracker": True, "crm_tracker": True}
+               "foreign_hft_tracker": True, "crm_tracker": True,
+               "month_end_tracker": True}
     rows = []
     for name, d in series.items():
         if name.endswith("_tracker"):

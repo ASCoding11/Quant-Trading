@@ -46,6 +46,7 @@ JOBS = [
     Job("foreign-sheet.yml", "UTC", ("17:15", "23:30"), window_min=200),   # 23:30: Asian bars Yahoo posted late
     Job("crm-sheet.yml", NY, ("17:20",), window_min=300),       # $0 CRM satellite tracker (marks at the close)
     Job("sentiment-sheet.yml", NY, ("17:35",), window_min=300),  # $0 news sentiment tracker (open -> close)
+    Job("month-end-sheet.yml", NY, ("17:40",), window_min=300),  # $0 stock / bond month-end tracker
     Job("hoard-archive.yml", "UTC", ("07:15",), weekdays=False, inputs=(("job", "archive"),), window_min=300),
     # Saturday review of the book; GitHub skipped its own cron on 2026-12-05 and 2026-12-12
     Job("weekly-review.yml", "UTC", ("14:17",), weekdays=False, days=(5,), window_min=300),

@@ -5,7 +5,8 @@ from pathlib import Path
 import yaml
 
 WF = Path(__file__).resolve().parents[1] / ".github" / "workflows"
-JOBS = ["data-hoard", "hoard-archive", "auction-sheet", "crm-sheet", "sentiment-sheet", "flip-sleeve", "foreign-sheet"]
+JOBS = ["data-hoard", "hoard-archive", "auction-sheet", "crm-sheet", "sentiment-sheet", "flip-sleeve", "foreign-sheet",
+        "month-end-sheet"]
 
 
 def test_scheduled_jobs_restart_the_clock():

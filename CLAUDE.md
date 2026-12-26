@@ -10,6 +10,7 @@ This repo holds several subprojects. Match the request to one row, then open onl
 | $10,000 sheet book | Simulated Google Sheet sleeves, $0 trackers, weekly review | `qtrade/intraday/*_sheet.py`, `flip_sleeve.py`, `weekly_review.py` in the same folder, `config/sheet_book.json`, `config/review.json` | `test_*_sheet`, `test_flip_sleeve`, `test_weekly_review`, `test_crm_so2_tracker` | Top of each file |
 | High-frequency | Shadow trader, tick studies, replay | `qtrade/intraday/hft_shadow.py`, `qtrade/research/{hft,hft_replay}.py`, `config/hft_rules.json` | `test_hft*` | Top of each file |
 | Research studies | One-off studies and model zoos | `qtrade/research/<study>.py` | `test_<study>` where there is one | `qtrade/research/BACKLOG.md`, `docs/overnight_log.md` |
+| Signal stack terminal | Browser terminal: 21 stacked signals, weighting methods, today's lists | `qtrade/terminal/` (`web/engine.js` does all the maths), `config/terminal_*` | `test_terminal` | README "Signal stack terminal" |
 | Data collection | Prices, news, fundamentals, satellite, the hoard | `qtrade/data/`, `scripts/datastore.sh` | `test_hoard`, `test_news_and_fundamentals` | README "Research data" |
 | Published results | Outputs only, no code | `research_data/` | none | `research_data/README.md` |
 

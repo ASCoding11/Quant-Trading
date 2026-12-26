@@ -1,0 +1,1057 @@
+ticker,sector
+MU,Information Technology
+NVDA,Information Technology
+AAPL,Information Technology
+TSLA,Consumer Discretionary
+AMD,Information Technology
+MSFT,Information Technology
+INTC,Information Technology
+AMZN,Consumer Discretionary
+GOOGL,Communication Services
+AVGO,Information Technology
+GOOG,Communication Services
+MRVL,Information Technology
+ORCL,Information Technology
+STX,Information Technology
+WDC,Information Technology
+AMAT,Information Technology
+LLY,Health Care
+LRCX,Information Technology
+NFLX,Communication Services
+WMT,Consumer Staples
+CRM,Information Technology
+JPM,Financials
+V,Financials
+XOM,Energy
+BRK-B,Financials
+CAT,Industrials
+COST,Consumer Staples
+CSCO,Information Technology
+COHR,Information Technology
+GS,Financials
+QCOM,Information Technology
+BAC,Financials
+KLAC,Information Technology
+UNH,Health Care
+JNJ,Health Care
+CVX,Energy
+MA,Financials
+TXN,Information Technology
+HD,Consumer Discretionary
+KO,Consumer Staples
+GLW,Information Technology
+SMCI,Information Technology
+BA,Industrials
+MCD,Consumer Discretionary
+C,Financials
+MRK,Health Care
+ADI,Information Technology
+TMO,Health Care
+GE,Industrials
+IBM,Information Technology
+PG,Consumer Staples
+WFC,Financials
+ADBE,Information Technology
+INTU,Information Technology
+BKNG,Consumer Discretionary
+NKE,Consumer Discretionary
+AMGN,Health Care
+PEP,Consumer Staples
+ACN,Information Technology
+TJX,Consumer Discretionary
+VLO,Energy
+VZ,Communication Services
+LIN,Materials
+APH,Information Technology
+NEE,Utilities
+TER,Information Technology
+MS,Financials
+T,Communication Services
+MPWR,Information Technology
+PFE,Health Care
+DIS,Communication Services
+AAL,Industrials
+AXP,Financials
+ISRG,Health Care
+CIEN,Information Technology
+ABT,Health Care
+BSX,Health Care
+FCX,Materials
+MPC,Energy
+RTX,Industrials
+PM,Consumer Staples
+GILD,Health Care
+COP,Energy
+TMUS,Communication Services
+ETN,Industrials
+DHR,Health Care
+AZO,Consumer Discretionary
+DE,Industrials
+ON,Information Technology
+MDT,Health Care
+SCHW,Financials
+NEM,Materials
+NXPI,Information Technology
+SYK,Health Care
+SNPS,Information Technology
+MCK,Health Care
+CDNS,Information Technology
+COF,Financials
+SPGI,Financials
+CVS,Health Care
+FTNT,Information Technology
+UNP,Industrials
+SBUX,Consumer Discretionary
+CDE,Materials
+MCHP,Information Technology
+CMCSA,Communication Services
+BMY,Health Care
+LOW,Consumer Discretionary
+BLK,Financials
+PWR,Industrials
+HL,Materials
+WELL,Real Estate
+F,Consumer Discretionary
+SLB,Energy
+LMT,Industrials
+FIX,Industrials
+HON,Industrials
+CMI,Industrials
+VRTX,Health Care
+SHW,Materials
+MO,Consumer Staples
+TGT,Consumer Staples
+PH,Industrials
+RCL,Consumer Discretionary
+EQIX,Real Estate
+BX,Financials
+CB,Financials
+ADP,Industrials
+TRV,Financials
+REGN,Health Care
+PGR,Financials
+HCA,Health Care
+CMG,Consumer Discretionary
+GM,Consumer Discretionary
+MAR,Consumer Discretionary
+TTWO,Communication Services
+ROST,Consumer Discretionary
+WMB,Energy
+SO,Utilities
+PCG,Utilities
+MMM,Industrials
+CCL,Consumer Discretionary
+AON,Financials
+EXPE,Consumer Discretionary
+DAL,Industrials
+ICE,Financials
+WM,Industrials
+OXY,Energy
+URI,Industrials
+CSX,Industrials
+PLD,Real Estate
+TT,Industrials
+CME,Financials
+DVN,Energy
+NTAP,Information Technology
+DUK,Utilities
+ILMN,Health Care
+MDLZ,Consumer Staples
+ADSK,Information Technology
+ORLY,Consumer Discretionary
+UPS,Industrials
+JCI,Industrials
+BNY,Financials
+ELV,Health Care
+HUM,Health Care
+AMT,Real Estate
+KKR,Financials
+TDG,Industrials
+CI,Health Care
+MNST,Consumer Staples
+FDX,Industrials
+UAL,Industrials
+CRH,Materials
+HPQ,Information Technology
+USB,Financials
+MRSH,Financials
+AXON,Industrials
+EBAY,Consumer Discretionary
+AEP,Utilities
+GD,Industrials
+CL,Consumer Staples
+NOC,Industrials
+EOG,Energy
+SMTC,Information Technology
+ALL,Financials
+HBAN,Financials
+LULU,Consumer Discretionary
+BKR,Energy
+FSLR,Information Technology
+CAH,Health Care
+XEL,Utilities
+AKAM,Information Technology
+KR,Consumer Staples
+SWKS,Information Technology
+PNC,Financials
+APO,Financials
+MSI,Information Technology
+EMR,Industrials
+TEL,Information Technology
+LHX,Industrials
+CTSH,Information Technology
+CTAS,Industrials
+O,Real Estate
+COR,Health Care
+MLM,Materials
+IBKR,Financials
+KMI,Energy
+KMB,Consumer Staples
+FICO,Information Technology
+FLEX,Information Technology
+PCAR,Industrials
+FN,Information Technology
+MCO,Financials
+EQT,Energy
+TPR,Consumer Discretionary
+DLR,Real Estate
+HAL,Energy
+MKSI,Information Technology
+FAST,Industrials
+TSCO,Consumer Discretionary
+KDP,Consumer Staples
+DHI,Consumer Discretionary
+MTZ,Industrials
+A,Health Care
+CHTR,Communication Services
+ECL,Materials
+JBL,Information Technology
+GIS,Consumer Staples
+MSCI,Financials
+TFC,Financials
+YUM,Consumer Discretionary
+AJG,Financials
+AME,Industrials
+NSC,Industrials
+FERG,Industrials
+ROK,Industrials
+DKS,Consumer Discretionary
+NRG,Utilities
+GWW,Industrials
+PAYX,Industrials
+ODFL,Industrials
+ITW,Industrials
+DXCM,Health Care
+VMRK,Real Estate
+STT,Financials
+WAT,Health Care
+CASY,Consumer Staples
+OKE,Energy
+LYV,Communication Services
+ECHO,Communication Services
+ENTG,Information Technology
+TRGP,Energy
+RSG,Industrials
+EW,Health Care
+FISV,Financials
+MET,Financials
+EXC,Utilities
+FITB,Financials
+CRS,Industrials
+BDX,Health Care
+STRL,Industrials
+NDAQ,Financials
+NUE,Materials
+APD,Materials
+LEN,Consumer Discretionary
+CBOE,Financials
+CF,Materials
+SRE,Utilities
+ADM,Consumer Staples
+ATI,Industrials
+UTHR,Health Care
+CPRT,Industrials
+DLTR,Consumer Staples
+ROP,Information Technology
+ULTA,Consumer Discretionary
+VTR,Real Estate
+TTMI,Information Technology
+AIG,Financials
+EME,Industrials
+BBY,Consumer Discretionary
+ETR,Utilities
+DG,Consumer Staples
+CNC,Health Care
+AWK,Utilities
+IDXX,Health Care
+ALB,Materials
+EL,Consumer Staples
+DINO,Energy
+RMD,Health Care
+VMC,Materials
+CMS,Utilities
+KEY,Financials
+AMP,Financials
+EIX,Utilities
+PSA,Real Estate
+CNP,Utilities
+WEC,Utilities
+RF,Financials
+SYY,Consumer Staples
+MTD,Health Care
+CBRE,Real Estate
+AGNC,Financials
+CRL,Health Care
+SPG,Real Estate
+DPZ,Consumer Discretionary
+D,Utilities
+STZ,Consumer Staples
+DECK,Consumer Discretionary
+WAB,Industrials
+PPL,Utilities
+WSM,Consumer Discretionary
+CCI,Real Estate
+EFX,Industrials
+DRI,Consumer Discretionary
+TYL,Information Technology
+NVR,Consumer Discretionary
+CLX,Consumer Staples
+JBHT,Industrials
+ED,Utilities
+DOV,Industrials
+STLD,Materials
+EAT,Consumer Discretionary
+HSY,Consumer Staples
+CHRW,Industrials
+VRSK,Industrials
+RVTY,Health Care
+DGX,Health Care
+FFIV,Information Technology
+XYL,Industrials
+APA,Energy
+FIS,Financials
+PEG,Utilities
+ACGL,Financials
+LYB,Materials
+HUBB,Industrials
+GRMN,Consumer Discretionary
+AFL,Financials
+MTB,Financials
+CELH,Consumer Staples
+LVS,Consumer Discretionary
+LH,Health Care
+NI,Utilities
+LUV,Industrials
+KNX,Industrials
+RL,Consumer Discretionary
+GPN,Financials
+ROL,Industrials
+CW,Industrials
+GNRC,Industrials
+PODD,Health Care
+HIG,Financials
+VRSN,Information Technology
+FDS,Financials
+MXL,Information Technology
+ZBRA,Information Technology
+PTC,Information Technology
+AMKR,Information Technology
+HST,Real Estate
+VICR,Industrials
+TECH,Health Care
+FTI,Energy
+HALO,Health Care
+DTE,Utilities
+WWD,Industrials
+AVAV,Industrials
+SW,Materials
+CPAY,Financials
+SGI,Consumer Discretionary
+RGEN,Health Care
+KTOS,Industrials
+OVV,Energy
+RJF,Financials
+CLF,Materials
+XPO,Industrials
+RRX,Industrials
+AA,Materials
+WCC,Industrials
+LSCC,Information Technology
+NBIX,Health Care
+FE,Utilities
+BIIB,Health Care
+OMC,Communication Services
+PHM,Consumer Discretionary
+IT,Information Technology
+CHD,Consumer Staples
+WST,Health Care
+PRU,Financials
+RMBS,Information Technology
+THC,Health Care
+VIAV,Information Technology
+NTRS,Financials
+BG,Consumer Staples
+TKO,Communication Services
+CSGP,Real Estate
+INCY,Health Care
+NLY,Financials
+MOS,Materials
+LII,Industrials
+TXRH,Consumer Discretionary
+ZBH,Health Care
+TDY,Information Technology
+JAZZ,Health Care
+IP,Materials
+PPG,Materials
+IRM,Real Estate
+CAG,Consumer Staples
+SNX,Information Technology
+BR,Industrials
+TSN,Consumer Staples
+TROW,Financials
+GEN,Information Technology
+EXPD,Industrials
+AEE,Utilities
+EXR,Real Estate
+DY,Industrials
+GME,Consumer Discretionary
+EVRG,Utilities
+ATO,Utilities
+SBAC,Real Estate
+LNT,Utilities
+PNR,Industrials
+ES,Utilities
+WYNN,Consumer Discretionary
+COO,Health Care
+RGLD,Materials
+CAKE,Consumer Discretionary
+CACI,Industrials
+CSL,Industrials
+BWXT,Industrials
+ANF,Consumer Discretionary
+LDOS,Industrials
+RBA,Industrials
+ITT,Industrials
+AGX,Industrials
+MKC,Consumer Staples
+WTW,Financials
+AEIS,Information Technology
+MAS,Industrials
+SWK,Industrials
+BAX,Health Care
+SJM,Consumer Staples
+DD,Industrials
+WRB,Financials
+EVR,Financials
+STE,Health Care
+WSO,Industrials
+MKTX,Financials
+VTRS,Health Care
+ALGN,Health Care
+HAS,Consumer Discretionary
+PFG,Financials
+RBC,Industrials
+FORM,Information Technology
+UNM,Financials
+NYT,Communication Services
+TRMB,Information Technology
+SKYD,Communication Services
+IEX,Industrials
+WY,Real Estate
+DAR,Consumer Staples
+JKHY,Financials
+IFF,Materials
+MANH,Information Technology
+IVZ,Financials
+TXT,Industrials
+SAIA,Industrials
+CPB,Consumer Staples
+BRO,Financials
+CYTK,Health Care
+SUI,Real Estate
+AVY,Materials
+SANM,Information Technology
+M,Consumer Discretionary
+HII,Industrials
+BWA,Consumer Discretionary
+H,Consumer Discretionary
+CLH,Industrials
+MOH,Health Care
+OC,Industrials
+ESS,Real Estate
+PKG,Materials
+POOL,Consumer Discretionary
+GPC,Consumer Discretionary
+VSAT,Information Technology
+MHK,Consumer Discretionary
+TOL,Consumer Discretionary
+MAA,Real Estate
+KMX,Consumer Discretionary
+EXEL,Health Care
+CROX,Consumer Discretionary
+BMRN,Health Care
+BAH,Industrials
+EG,Financials
+UDR,Real Estate
+MTCH,Communication Services
+GAP,Consumer Discretionary
+GGG,Industrials
+BRKR,Health Care
+FLS,Industrials
+BEN,Financials
+JLL,Real Estate
+FHN,Financials
+TPL,Energy
+SM,Energy
+UHS,Health Care
+VSH,Information Technology
+PNW,Utilities
+J,Industrials
+BALL,Materials
+ARWR,Health Care
+KIM,Real Estate
+DVA,Health Care
+FLR,Industrials
+NEU,Materials
+LEU,Energy
+ALK,Industrials
+ARW,Information Technology
+SIRI,Communication Services
+AGCO,Industrials
+RPM,Materials
+AVT,Information Technology
+RS,Materials
+BBWI,Consumer Discretionary
+AES,Utilities
+MGM,Consumer Discretionary
+TKR,Industrials
+CGNX,Information Technology
+VFC,Consumer Discretionary
+JBLU,Industrials
+SNA,Industrials
+EHC,Health Care
+NDSN,Industrials
+DOC,Real Estate
+POWL,Industrials
+ONB,Financials
+RRC,Energy
+MOG-A,Industrials
+JEF,Financials
+AMG,Financials
+REG,Real Estate
+LECO,Industrials
+ADC,Real Estate
+WEX,Financials
+FRT,Real Estate
+CORT,Health Care
+PRIM,Industrials
+MTN,Consumer Discretionary
+AIZ,Financials
+HSIC,Health Care
+HRL,Consumer Staples
+ACM,Industrials
+BIO,Health Care
+ELS,Real Estate
+CRUS,Information Technology
+PNFP,Financials
+CCK,Materials
+CHRD,Energy
+WPC,Real Estate
+RNR,Financials
+CUBE,Real Estate
+EWBC,Financials
+ZION,Financials
+ARE,Real Estate
+TGTX,Health Care
+VLY,Financials
+CPT,Real Estate
+WTRG,Utilities
+IESC,Industrials
+PTEN,Energy
+FBIN,Industrials
+CHDN,Consumer Discretionary
+OHI,Real Estate
+SPXC,Industrials
+SF,Financials
+ITGR,Health Care
+WHR,Consumer Discretionary
+EGP,Real Estate
+AAON,Industrials
+HRB,Consumer Discretionary
+FNF,Financials
+TFX,Health Care
+CINF,Financials
+AYI,Industrials
+ENS,Industrials
+L,Financials
+AN,Consumer Discretionary
+LAD,Consumer Discretionary
+BXP,Real Estate
+LFUS,Information Technology
+OSK,Industrials
+VMI,Industrials
+COKE,Consumer Staples
+COLB,Financials
+RGA,Financials
+AOS,Industrials
+PAG,Consumer Discretionary
+MYRG,Industrials
+CFR,Financials
+MLI,Industrials
+ORA,Utilities
+AIT,Industrials
+UMBF,Financials
+AEO,Consumer Discretionary
+FCFS,Financials
+FNB,Financials
+UCTT,Information Technology
+LNC,Financials
+LKQ,Consumer Discretionary
+LAMR,Real Estate
+ALKS,Health Care
+WAL,Financials
+SSB,Financials
+CVLT,Information Technology
+GL,Financials
+RHI,Industrials
+HXL,Industrials
+MSM,Industrials
+TTEK,Industrials
+EMN,Materials
+VSEC,Industrials
+LPX,Industrials
+URBN,Consumer Discretionary
+EXP,Materials
+CNK,Communication Services
+LUMN,Communication Services
+BYD,Consumer Discretionary
+NNN,Real Estate
+HR,Real Estate
+OGE,Utilities
+SEIC,Financials
+WTFC,Financials
+CHE,Health Care
+CENX,Materials
+SCI,Consumer Discretionary
+AAP,Consumer Discretionary
+TEX,Industrials
+EXLS,Industrials
+CE,Materials
+IDA,Utilities
+TREX,Industrials
+RHP,Real Estate
+CMC,Materials
+CALM,Consumer Staples
+G,Industrials
+SYNA,Information Technology
+KSS,Consumer Discretionary
+ALV,Consumer Discretionary
+MAC,Real Estate
+LEA,Consumer Discretionary
+SIG,Consumer Discretionary
+LGND,Health Care
+PEGA,Information Technology
+LSTR,Industrials
+MTRN,Materials
+GVA,Industrials
+R,Industrials
+PVH,Consumer Discretionary
+WTS,Industrials
+RYN,Real Estate
+CHEF,Consumer Staples
+TXNM,Utilities
+CACC,Financials
+HAE,Health Care
+STWD,Financials
+BKH,Utilities
+GEO,Industrials
+FR,Real Estate
+KLIC,Information Technology
+NOV,Energy
+PB,Financials
+TTC,Industrials
+SLAB,Information Technology
+INGR,Consumer Staples
+GPI,Consumer Discretionary
+FLG,Financials
+MMSI,Health Care
+SNEX,Financials
+ESE,Industrials
+LAZ,Financials
+MIDD,Industrials
+JBTM,Industrials
+UGI,Utilities
+THG,Financials
+KEX,Industrials
+IDCC,Information Technology
+HWC,Financials
+WLK,Materials
+BF-B,Consumer Staples
+CXW,Industrials
+ENSG,Health Care
+MAT,Consumer Discretionary
+UNF,Industrials
+LRN,Consumer Discretionary
+KBH,Consumer Discretionary
+ARR,Real Estate
+MATX,Industrials
+MORN,Financials
+GPK,Materials
+CNX,Energy
+TDC,Information Technology
+POR,Utilities
+MUR,Energy
+NXST,Communication Services
+AWI,Industrials
+OLED,Information Technology
+PLXS,Information Technology
+FCN,Industrials
+COHU,Information Technology
+WT,Financials
+ATR,Materials
+STAG,Real Estate
+FAF,Financials
+BC,Consumer Discretionary
+CVCO,Consumer Discretionary
+CBSH,Financials
+OZK,Financials
+DCI,Industrials
+MTH,Consumer Discretionary
+WU,Financials
+PRI,Financials
+ST,Industrials
+SMG,Materials
+GNTX,Consumer Discretionary
+MTG,Financials
+NFG,Utilities
+ORI,Financials
+ERIE,Financials
+AROC,Energy
+NOVT,Information Technology
+SON,Materials
+KRG,Real Estate
+TDS,Communication Services
+SLM,Financials
+CHH,Consumer Discretionary
+ASB,Financials
+MRCY,Industrials
+NPO,Industrials
+SRPT,Health Care
+GT,Consumer Discretionary
+NOG,Energy
+MAN,Industrials
+BFH,Financials
+THO,Consumer Discretionary
+DLB,Information Technology
+HOG,Consumer Discretionary
+ITRI,Information Technology
+KBR,Industrials
+SSD,Industrials
+OPCH,Health Care
+SWX,Utilities
+PENN,Consumer Discretionary
+SKY,Consumer Discretionary
+ABG,Consumer Discretionary
+TDW,Energy
+TNL,Consumer Discretionary
+AFG,Financials
+AIR,Industrials
+FSS,Industrials
+NSIT,Industrials
+IRDM,Communication Services
+TRNO,Real Estate
+CWST,Industrials
+PII,Consumer Discretionary
+VNO,Real Estate
+DIOD,Information Technology
+SHOO,Consumer Discretionary
+XRAY,Health Care
+GBCI,Financials
+LXP,Real Estate
+BDC,Information Technology
+CBRL,Consumer Discretionary
+EPR,Real Estate
+UAA,Consumer Discretionary
+BCO,Industrials
+TCBI,Financials
+EEFT,Financials
+CVI,Energy
+UBSI,Financials
+LOPE,Consumer Discretionary
+SLG,Real Estate
+FLO,Consumer Staples
+WEN,Consumer Discretionary
+BANC,Financials
+HOMB,Financials
+BMI,Information Technology
+PIPR,Financials
+SBRA,Real Estate
+KRC,Real Estate
+CAR,Industrials
+CVSA,Consumer Discretionary
+KMT,Industrials
+RDNT,Health Care
+ACHC,Health Care
+ACLS,Information Technology
+SLGN,Materials
+RDN,Financials
+CUZ,Real Estate
+CNO,Financials
+VC,Consumer Discretionary
+HP,Energy
+CRI,Consumer Discretionary
+ICUI,Health Care
+AUB,Financials
+ASH,Materials
+RLI,Financials
+SXT,Materials
+MSA,Industrials
+OSIS,Information Technology
+ACAD,Health Care
+OPLN,Industrials
+PPC,Consumer Staples
+ALGT,Industrials
+OII,Energy
+MZTI,Consumer Staples
+SXI,Industrials
+PPLI,Communication Services
+PEB,Real Estate
+ACIW,Information Technology
+HUBG,Industrials
+SR,Utilities
+RAMP,Information Technology
+POWI,Information Technology
+PATK,Consumer Discretionary
+FIBK,Financials
+PSMT,Consumer Staples
+TPC,Industrials
+COLM,Consumer Discretionary
+SIGI,Financials
+KAI,Industrials
+SPSC,Information Technology
+DAN,Consumer Discretionary
+UTI,Consumer Discretionary
+FULT,Financials
+FHI,Financials
+UFPI,Industrials
+FBP,Financials
+NWL,Consumer Discretionary
+EXTR,Information Technology
+WKC,Energy
+GATX,Industrials
+MMS,Industrials
+MPT,Real Estate
+HIW,Real Estate
+CALX,Information Technology
+BKU,Financials
+GHC,Consumer Discretionary
+FMC,Materials
+UFPT,Health Care
+IPGP,Information Technology
+NJR,Utilities
+VECO,Information Technology
+KALU,Materials
+KFY,Industrials
+FUL,Materials
+CRK,Energy
+BGC,Financials
+DRH,Real Estate
+ARCB,Industrials
+PRGO,Health Care
+AZZ,Industrials
+WSBC,Financials
+SKT,Real Estate
+ABCB,Financials
+HZO,Consumer Discretionary
+BCPC,Materials
+FUN,Consumer Discretionary
+GNW,Financials
+GFF,Industrials
+RUSHA,Industrials
+SKYW,Industrials
+ECPG,Financials
+WERN,Industrials
+NEO,Health Care
+AVNT,Materials
+AGO,Financials
+ZD,Communication Services
+ROG,Information Technology
+UCB,Financials
+CBT,Materials
+AX,Financials
+CDP,Real Estate
+LCII,Consumer Discretionary
+MCY,Financials
+NWE,Utilities
+SFNC,Financials
+BJRI,Consumer Discretionary
+SBCF,Financials
+BOH,Financials
+DXC,Information Technology
+EXPO,Industrials
+MDU,Utilities
+PZZA,Consumer Discretionary
+BXMT,Financials
+HCI,Financials
+MWA,Industrials
+INDB,Financials
+MHO,Consumer Discretionary
+CALY,Consumer Discretionary
+GEF,Materials
+CVBF,Financials
+WSFS,Financials
+ENOV,Health Care
+DORM,Consumer Discretionary
+NEOG,Health Care
+PDFS,Information Technology
+CXT,Information Technology
+BHE,Information Technology
+AGYS,Information Technology
+CATY,Financials
+DGII,Information Technology
+FELE,Industrials
+AZTA,Health Care
+ADEA,Information Technology
+PBI,Industrials
+FFBC,Financials
+PBH,Health Care
+HTO,Utilities
+TBBK,Financials
+PLAB,Information Technology
+FFIN,Financials
+BBT,Financials
+NHI,Real Estate
+WAFD,Financials
+ANIP,Health Care
+UNFI,Consumer Staples
+HNI,Industrials
+ALG,Industrials
+LMAT,Health Care
+RNST,Financials
+HE,Utilities
+AKR,Real Estate
+DXPE,Industrials
+AVA,Utilities
+IPAR,Consumer Staples
+WDFC,Consumer Staples
+ADUS,Health Care
+SHO,Real Estate
+CPK,Utilities
+KWR,Materials
+ANDE,Consumer Staples
+EZPW,Financials
+KMPR,Financials
+NTCT,Information Technology
+EFOR,Information Technology
+NHC,Health Care
+SAH,Consumer Discretionary
+GRBK,Consumer Discretionary
+LTC,Real Estate
+AMN,Health Care
+WLY,Communication Services
+STRA,Consumer Discretionary
+CNS,Financials
+VCEL,Health Care
+OI,Materials
+SBH,Consumer Discretionary
+NSP,Industrials
+PRDO,Consumer Discretionary
+OMCL,Health Care
+AWR,Utilities
+LZB,Consumer Discretionary
+CWT,Utilities
+ABR,Financials
+DEI,Real Estate
+VYX,Information Technology
+PRG,Financials
+PRGS,Information Technology
+ABM,Industrials
+BANR,Financials
+PFS,Financials
+HWKN,Materials
+BLKB,Information Technology
+BKE,Consumer Discretionary
+WINA,Consumer Discretionary
+FCF,Financials
+QDEL,Health Care
+BRC,Industrials
+PLUS,Information Technology
+TRN,Industrials
+WD,Financials
+DCH,Consumer Discretionary
+VRTS,Financials
+MD,Health Care
+OTTR,Utilities
+CNMD,Health Care
+MCRI,Consumer Discretionary
+THRM,Consumer Discretionary
+STAA,Health Care
+INVX,Energy
+IOSP,Materials
+IBOC,Financials
+JJSF,Consumer Staples
+CCOI,Communication Services
+EFC,Financials
+GIII,Consumer Discretionary
+PRK,Financials
+CASH,Financials
+UPBD,Consumer Discretionary
+TRMK,Financials
+STC,Financials
+NBTB,Financials
+SPY,ETF
+QQQ,ETF
+IWM,ETF
+DIA,ETF
+MDY,ETF
+XLK,ETF
+XLF,ETF
+XLE,ETF
+XLV,ETF
+XLI,ETF
+XLY,ETF
+XLP,ETF
+XLU,ETF
+XLB,ETF
+SMH,ETF
+SOXX,ETF
+KRE,ETF
+KBE,ETF
+XBI,ETF
+IBB,ETF
+XOP,ETF
+OIH,ETF
+XHB,ETF
+ITB,ETF
+XRT,ETF
+GDX,ETF
+GDXJ,ETF
+GLD,ETF
+SLV,ETF
+IAU,ETF
+USO,ETF
+BNO,ETF
+EWA,ETF
+EWC,ETF
+EWG,ETF
+EWU,ETF
+EWQ,ETF
+EWJ,ETF
+EWY,ETF
+EWT,ETF
+EWZ,ETF
+EWW,ETF
+FXI,ETF
+EEM,ETF
+VWO,ETF
+EFA,ETF
+TLT,ETF
+IEF,ETF
+LQD,ETF
+HYG,ETF
+JNK,ETF
+TIP,ETF
+AGG,ETF
+BND,ETF
+VNQ,ETF
+IYR,ETF

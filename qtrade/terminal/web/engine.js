@@ -67,10 +67,9 @@
       const d = new Int16Array(bytes(r.d).buffer), a = new Float64Array(n).fill(NaN);
       let q = 0; a[r.s] = 0;
       for (let i = 0; i < d.length; i++) { q += d[i]; a[r.s + 1 + i] = q / 1e4; }
-      const off = Math.log(r.p) - a[n - 1];             // the last value becomes the log of the last price
-      for (let i = r.s; i < n; i++) a[i] += off;
       lp[t] = a;
     }
+    // lp is relative to each ticker's first day: only differences are ever used
     const stocks = raw.f.stocks, sectors = [...new Set(stocks.map(s => raw.t[s].g))].sort();
     const f = {};
     const G = raw.f.days.length, N = stocks.length;

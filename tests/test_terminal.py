@@ -144,7 +144,6 @@ def test_no_look_ahead(method, step):
     c2 = c.copy()
     c2.iloc[cut + 1:] *= np.exp(np.cumsum(np.random.default_rng(9).normal(0, 0.05, (n - cut - 1, c.shape[1])), axis=0))
     a, b = market(c), market(c2)
-    # the packed file is rescaled to the last price, so compare what the engine derives, not the levels
     code = ("const f=d=>{const m=E.decode(d),b=E.backtest(m,D.c);return {n:J(b.net.slice(0,D.cut+1)).map(v=>+v.toFixed(9)),"
             "w:b.W.filter(w=>w.t<=D.cut).map(w=>[w.t,[...w.w].map(v=>+v.toFixed(5)),[...w.pick.L].sort(),[...w.pick.B].sort()])}};return [f(D.a),f(D.b)]")
     x, y = node(code, {"a": a, "b": b, "cut": cut, "c": {"method": method, "step": step, "names": 20}})
@@ -158,7 +157,7 @@ def test_no_look_ahead(method, step):
 @needs_node
 def test_book_matches_a_plain_python_replay(mk):
     """Rebuild daily returns from the picks alone: fills a day late, drifting shares, SPY hedge, costs, borrow."""
-    c = close_panel()
+    c = pd.DataFrame({t: np.exp(decode(r)) for t, r in mk["t"].items()})      # prices as stored, rounded to 1 bp
     got = node("const m=E.decode(D),b=E.backtest(m,{names:20,cost:7,borrow:2,step:4});return {net:[...b.net],start:b.start,"
                "W:b.W.map(w=>({t:w.t,L:[...w.pick.L],B:[...w.pick.B]})),beta:J(m.beta),grid:m.grid,N:m.stocks.length}", mk)
     names = mk["f"]["stocks"]
@@ -176,7 +175,7 @@ def test_book_matches_a_plain_python_replay(mk):
         for d in range(w["t"] + 2, end + 1):
             net[d] += (pos * r[d]).sum() + h * spy[d] - (-pos[pos < 0].sum() + max(-h, 0)) * 0.02 / 252
             pos, h = pos * (1 + r[d]), h * (1 + spy[d])
-    assert np.abs(np.array(got["net"]) - net).max() < 2e-5
+    assert np.abs(np.array(got["net"]) - net).max() < 1e-9
     assert net.std() > 1e-4
 
 

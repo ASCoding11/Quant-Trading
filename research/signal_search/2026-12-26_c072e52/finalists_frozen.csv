@@ -1,0 +1,51 @@
+signal,hold_weeks,direction,t_2006_14
+retvol.min42|down.min63 low,12,-1,4.011032607742869
+absret.skew63.lag21*retvol.min42,12,-1,3.4233723688978217
+filing.EntityCommonStockSharesOutstanding.latest.growth|filing.PaymentsOfDividendsCommonStock.year.to_assets low,4,-1,3.4214242007572513
+impact.std252|down.ir252.lag21 low,12,1,3.417290113260511
+filing.LongTermDebt.latest.to_cap|filing.SalesRevenueNet.latest.change low,12,1,3.3780461566631472
+impact.std21|idea.earnings_growth low,12,-1,3.2268414663371243
+idea.earnings_growth|retvol.skew252.lag21 high,12,-1,3.225603198921009
+closeloc.std42.lag21|filing.Liabilities.latest.to_assets high,12,-1,3.1998407408637948
+intraday.mean504*closeloc.max252,4,-1,3.1475346905240107
+absret.ir252|filing.Revenues.year.to_cap low,12,-1,3.1079007681728847
+down.min63.lag21-retvol.min63,12,1,3.075808803954188
+impact.ir252*down.min5.lag21,12,-1,3.0585540695809885
+range.min21*idea.earnings_growth,12,-1,3.040041843099168
+resid.ir10|filing.Goodwill.latest.to_cap high,4,-1,2.9980482811356226
+absret.min63|filing.ResearchAndDevelopmentExpense.year.to_cap high,4,1,2.9737278105106184
+dvol.ir63.lag21|retvol.max63.lag21 high,12,-1,2.9660506992725386
+impact.ir252-closeloc.mean126,12,1,2.9353440955720886
+closeloc.mean126|filing.LongTermDebtNoncurrent.latest.to_cap low,12,-1,2.8770917244736154
+down.max10*up.z42,12,1,2.8599193348015093
+lib.ou_sscore|intraday.min252.lag21 high,12,1,2.8598847168504
+overnight.z5.lag21|filing.Goodwill.year.change high,12,1,2.8385228903169413
+filing.OperatingIncomeLoss.latest.change|filing.NetIncomeLoss.year.to_cap high,12,1,2.8274067084912864
+overnight.z63.lag21|filing.PaymentsToAcquirePropertyPlantAndEquipment.year.change high,12,1,2.8192534418187516
+lib.weekday_seasonality*closeloc.max252,4,-1,2.810176327171791
+closeloc.std126.lag21*filing.NetIncomeLoss.year.to_cap,12,1,2.8028638444827734
+impact.std21+idea.earnings_growth,12,-1,2.800280137806383
+filing.ResearchAndDevelopmentExpense.year.to_cap|absret.min63 high,4,1,2.7982389311756495
+filing.SalesRevenueNet.latest.change+filing.LongTermDebtNoncurrent.latest.to_cap,12,1,2.7478054357616544
+filing.OperatingIncomeLoss.latest.change-idea.earnings_growth,12,1,2.744071313531815
+filing.OperatingIncomeLoss.latest.change-closeloc.mean126,12,1,2.731141214198207
+filing.LongTermDebtNoncurrent.latest.to_cap|idea.sue_revision low,1,1,2.7184616598249147
+dvol.ir21|filing.LongTermDebtNoncurrent.latest.to_cap low,12,-1,2.70292602652974
+idea.earnings_growth|filing.GrossProfit.year.to_cap low,12,-1,2.697116759638243
+closeloc.std252.lag21*filing.LongTermDebt.latest.to_cap,12,-1,2.6870291442285885
+retvol.skew63.lag21|retvol.ir126 low,4,-1,2.6832633939254507
+resid.skew252.lag21|filing.Revenues.year.to_cap high,4,1,2.6828746677203212
+dvol.std252.lag21|filing.LongTermDebtNoncurrent.year.change high,12,1,2.6748198320877097
+intraday.mean504-idea.earnings_growth,12,1,2.6657746232821533
+filing.ResearchAndDevelopmentExpense.year.to_cap*absret.min63,12,1,2.660175279591417
+filing.EntityCommonStockSharesOutstanding.latest.growth+filing.NetIncomeLoss.year.to_cap,12,-1,2.6578182231074545
+closeloc.mean21.lag21*closeloc.max252,4,-1,2.6529687410197424
+idea.earnings_growth|filing.Revenues.year.to_cap low,4,-1,2.6320910156343094
+up.ir252|filing.AssetsCurrent.latest.to_cap low,4,-1,2.6229350659183908
+impact.ir252|dvol.max63 high,12,1,2.6179422380139767
+up.ir126|filing.LongTermDebtNoncurrent.latest.to_cap low,12,-1,2.6170288209074686
+overnight.min252*dvol.ir63.lag21,12,1,2.6043844263890317
+filing.NetIncomeLoss.year.to_cap*closeloc.max63,12,1,2.6029714936683392
+up.ir252|filing.LongTermDebtNoncurrent.year.change high,1,-1,2.6013617407190455
+ret.skew252|filing.AssetsCurrent.latest.to_cap low,4,1,2.589094086165725
+filing.CostOfRevenue.latest.change,4,1,2.5828613812263286

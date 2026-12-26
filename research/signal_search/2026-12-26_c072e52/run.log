@@ -1,0 +1,258 @@
+10:11:35 INFO    qtrade | using cached prices (1000 tickers, through 2026-12-24)
+10:11:56 INFO    qtrade | factor model: 312 refits, 15 factors
+10:12:14 INFO    qtrade | 100 features built
+10:12:33 INFO    qtrade | 200 features built
+10:12:51 INFO    qtrade | 300 features built
+10:13:08 INFO    qtrade | 400 features built
+10:13:26 INFO    qtrade | 500 features built
+10:13:44 INFO    qtrade | 600 features built
+10:14:02 INFO    qtrade | 700 features built
+10:14:19 INFO    qtrade | 800 features built
+10:14:38 INFO    qtrade | 900 features built
+10:14:56 INFO    qtrade | 1000 features built
+10:15:14 INFO    qtrade | 1100 features built
+10:15:32 INFO    qtrade | 1200 features built
+10:15:50 INFO    qtrade | 1300 features built
+10:16:21 INFO    qtrade | 1400 features built
+10:16:48 INFO    qtrade | insider 2006q1: 102332 transactions
+10:16:49 INFO    qtrade | insider 2006q2: 101033 transactions
+10:16:49 INFO    qtrade | insider 2006q3: 89456 transactions
+10:16:50 INFO    qtrade | insider 2006q4: 103371 transactions
+10:16:50 INFO    qtrade | insider 2007q1: 117795 transactions
+10:16:51 INFO    qtrade | insider 2007q2: 123579 transactions
+10:16:52 INFO    qtrade | insider 2007q3: 136568 transactions
+10:16:52 INFO    qtrade | insider 2007q4: 141237 transactions
+10:16:53 INFO    qtrade | insider 2008q1: 120164 transactions
+10:16:53 INFO    qtrade | insider 2008q2: 132016 transactions
+10:16:54 INFO    qtrade | insider 2008q3: 65671 transactions
+10:16:54 INFO    qtrade | insider 2008q4: 51614 transactions
+10:16:55 INFO    qtrade | insider 2009q1: 38969 transactions
+10:16:55 INFO    qtrade | insider 2009q2: 36510 transactions
+10:16:55 INFO    qtrade | insider 2009q3: 42712 transactions
+10:16:55 INFO    qtrade | insider 2009q4: 42127 transactions
+10:16:56 INFO    qtrade | insider 2010q1: 42131 transactions
+10:16:56 INFO    qtrade | insider 2010q2: 42305 transactions
+10:16:57 INFO    qtrade | insider 2010q3: 32077 transactions
+10:16:57 INFO    qtrade | insider 2010q4: 41946 transactions
+10:16:57 INFO    qtrade | insider 2011q1: 41536 transactions
+10:16:58 INFO    qtrade | insider 2011q2: 38658 transactions
+10:16:58 INFO    qtrade | insider 2011q3: 31831 transactions
+10:16:58 INFO    qtrade | insider 2011q4: 31849 transactions
+10:16:59 INFO    qtrade | insider 2012q1: 36233 transactions
+10:16:59 INFO    qtrade | insider 2012q2: 31093 transactions
+10:17:00 INFO    qtrade | insider 2012q3: 33060 transactions
+10:17:00 INFO    qtrade | insider 2012q4: 42133 transactions
+10:17:00 INFO    qtrade | insider 2013q1: 33887 transactions
+10:17:01 INFO    qtrade | insider 2013q2: 33580 transactions
+10:17:01 INFO    qtrade | insider 2013q3: 31372 transactions
+10:17:01 INFO    qtrade | insider 2013q4: 33678 transactions
+10:17:02 INFO    qtrade | insider 2014q1: 34853 transactions
+10:17:02 INFO    qtrade | insider 2014q2: 31296 transactions
+10:17:02 INFO    qtrade | insider 2014q3: 30086 transactions
+10:17:03 INFO    qtrade | insider 2014q4: 33566 transactions
+10:17:03 INFO    qtrade | insider 2015q1: 33054 transactions
+10:17:04 INFO    qtrade | insider 2015q2: 29341 transactions
+10:17:04 INFO    qtrade | insider 2015q3: 30203 transactions
+10:17:04 INFO    qtrade | insider 2015q4: 30260 transactions
+10:17:05 INFO    qtrade | insider 2016q1: 28039 transactions
+10:17:05 INFO    qtrade | insider 2016q2: 25174 transactions
+10:17:05 INFO    qtrade | insider 2016q3: 25767 transactions
+10:17:05 INFO    qtrade | insider 2016q4: 27360 transactions
+10:17:06 INFO    qtrade | insider 2017q1: 29444 transactions
+10:17:06 INFO    qtrade | insider 2017q2: 28300 transactions
+10:17:06 INFO    qtrade | insider 2017q3: 23385 transactions
+10:17:07 INFO    qtrade | insider 2017q4: 25976 transactions
+10:17:07 INFO    qtrade | insider 2018q1: 29018 transactions
+10:17:08 INFO    qtrade | insider 2018q2: 27576 transactions
+10:17:08 INFO    qtrade | insider 2018q3: 27113 transactions
+10:17:08 INFO    qtrade | insider 2018q4: 39139 transactions
+10:17:09 INFO    qtrade | insider 2019q1: 32514 transactions
+10:17:09 INFO    qtrade | insider 2019q2: 29874 transactions
+10:17:09 INFO    qtrade | insider 2019q3: 27008 transactions
+10:17:10 INFO    qtrade | insider 2019q4: 24981 transactions
+10:17:10 INFO    qtrade | insider 2020q1: 31482 transactions
+10:17:10 INFO    qtrade | insider 2020q2: 28341 transactions
+10:17:11 INFO    qtrade | insider 2020q3: 29891 transactions
+10:17:11 INFO    qtrade | insider 2020q4: 35527 transactions
+10:17:11 INFO    qtrade | insider 2021q1: 43056 transactions
+10:17:12 INFO    qtrade | insider 2021q2: 39414 transactions
+10:17:12 INFO    qtrade | insider 2021q3: 38878 transactions
+10:17:13 INFO    qtrade | insider 2021q4: 40286 transactions
+10:17:13 INFO    qtrade | insider 2022q1: 30446 transactions
+10:17:13 INFO    qtrade | insider 2022q2: 25969 transactions
+10:17:14 INFO    qtrade | insider 2022q3: 23995 transactions
+10:17:14 INFO    qtrade | insider 2022q4: 26941 transactions
+10:17:14 INFO    qtrade | insider 2023q1: 26797 transactions
+10:17:15 INFO    qtrade | insider 2023q2: 24020 transactions
+10:17:15 INFO    qtrade | insider 2023q3: 23437 transactions
+10:17:15 INFO    qtrade | insider 2023q4: 25250 transactions
+10:17:16 INFO    qtrade | insider 2024q1: 33145 transactions
+10:17:16 INFO    qtrade | insider 2024q2: 25681 transactions
+10:17:17 INFO    qtrade | insider 2024q3: 26191 transactions
+10:17:17 INFO    qtrade | insider 2024q4: 30549 transactions
+10:17:17 INFO    qtrade | insider 2025q1: 27360 transactions
+10:17:18 INFO    qtrade | insider 2025q2: 23611 transactions
+10:17:18 INFO    qtrade | insider 2025q3: 27036 transactions
+10:17:18 INFO    qtrade | insider 2025q4: 27936 transactions
+10:17:19 INFO    qtrade | insider 2026q1: 28757 transactions
+10:17:19 WARNING qtrade | insider 2026q2: HTTP 404
+10:17:19 WARNING qtrade | insider 2026q3: HTTP 404
+10:17:19 WARNING qtrade | insider 2026q4: HTTP 404
+10:17:20 WARNING qtrade | insider 2026q2: HTTP 404
+10:17:20 WARNING qtrade | insider 2026q3: HTTP 404
+10:17:20 WARNING qtrade | insider 2026q4: HTTP 404
+10:17:52 INFO    qtrade | fundamental signals: ['earnings_yield', 'book_to_market', 'gross_prof', 'asset_growth', 'accruals', 'sue', 'ear']
+10:18:16 INFO    qtrade | fundamental signals: ['earnings_yield', 'book_to_market', 'gross_prof', 'asset_growth', 'accruals', 'sue', 'ear']
+10:19:07 INFO    qtrade | 1500 features built
+10:20:32 INFO    qtrade | 1600 features built
+10:21:08 INFO    qtrade | 1635 features, pool of 400, 452 weeks to select on, 603 to check
+10:21:11 INFO    qtrade | 200 of 560235 formulas scored (3 s)
+10:21:12 INFO    qtrade | 400 of 560235 formulas scored (4 s)
+10:21:13 INFO    qtrade | 600 of 560235 formulas scored (5 s)
+10:21:13 INFO    qtrade | 800 of 560235 formulas scored (5 s)
+10:21:14 INFO    qtrade | 1000 of 560235 formulas scored (6 s)
+10:21:15 INFO    qtrade | 1200 of 560235 formulas scored (7 s)
+10:21:16 INFO    qtrade | 1400 of 560235 formulas scored (8 s)
+10:21:16 INFO    qtrade | 1600 of 560235 formulas scored (8 s)
+10:21:16 INFO    qtrade | 1635 of 560235 formulas scored (8 s)
+10:22:04 INFO    qtrade | 21635 of 560235 formulas scored (56 s)
+10:22:51 INFO    qtrade | 41635 of 560235 formulas scored (103 s)
+10:23:38 INFO    qtrade | 61635 of 560235 formulas scored (150 s)
+10:24:24 INFO    qtrade | 81635 of 560235 formulas scored (196 s)
+10:25:11 INFO    qtrade | 101635 of 560235 formulas scored (243 s)
+10:25:58 INFO    qtrade | 121635 of 560235 formulas scored (290 s)
+10:26:45 INFO    qtrade | 141635 of 560235 formulas scored (337 s)
+10:27:32 INFO    qtrade | 161635 of 560235 formulas scored (384 s)
+10:28:19 INFO    qtrade | 181635 of 560235 formulas scored (431 s)
+10:29:07 INFO    qtrade | 201635 of 560235 formulas scored (479 s)
+10:29:54 INFO    qtrade | 221635 of 560235 formulas scored (526 s)
+10:30:42 INFO    qtrade | 241635 of 560235 formulas scored (574 s)
+10:31:35 INFO    qtrade | 261635 of 560235 formulas scored (627 s)
+10:32:28 INFO    qtrade | 281635 of 560235 formulas scored (680 s)
+10:33:21 INFO    qtrade | 301635 of 560235 formulas scored (733 s)
+10:34:15 INFO    qtrade | 321635 of 560235 formulas scored (787 s)
+10:35:08 INFO    qtrade | 341635 of 560235 formulas scored (840 s)
+10:36:01 INFO    qtrade | 361635 of 560235 formulas scored (893 s)
+10:36:54 INFO    qtrade | 381635 of 560235 formulas scored (946 s)
+10:37:48 INFO    qtrade | 401635 of 560235 formulas scored (1000 s)
+10:38:42 INFO    qtrade | 421635 of 560235 formulas scored (1054 s)
+10:39:34 INFO    qtrade | 441635 of 560235 formulas scored (1106 s)
+10:40:27 INFO    qtrade | 461635 of 560235 formulas scored (1159 s)
+10:41:21 INFO    qtrade | 481635 of 560235 formulas scored (1213 s)
+10:42:16 INFO    qtrade | 501635 of 560235 formulas scored (1268 s)
+10:43:07 INFO    qtrade | 521635 of 560235 formulas scored (1319 s)
+10:44:01 INFO    qtrade | 541635 of 560235 formulas scored (1373 s)
+10:44:52 INFO    qtrade | 560235 of 560235 formulas scored (1424 s)
+10:45:12 INFO    qtrade | 50 of 50 formulas scored (0 s)
+10:45:13 INFO    qtrade | 50 of 50 formulas scored (0 s)
+10:47:23 INFO    qtrade | 20000 of 20000 formulas scored (128 s)
+10:47:25 INFO    qtrade | 200 of 560235 formulas scored (2 s)
+10:47:26 INFO    qtrade | 400 of 560235 formulas scored (3 s)
+10:47:27 INFO    qtrade | 600 of 560235 formulas scored (4 s)
+10:47:28 INFO    qtrade | 800 of 560235 formulas scored (4 s)
+10:47:28 INFO    qtrade | 1000 of 560235 formulas scored (5 s)
+10:47:29 INFO    qtrade | 1200 of 560235 formulas scored (6 s)
+10:47:30 INFO    qtrade | 1400 of 560235 formulas scored (7 s)
+10:47:31 INFO    qtrade | 1600 of 560235 formulas scored (7 s)
+10:47:31 INFO    qtrade | 1635 of 560235 formulas scored (7 s)
+10:48:19 INFO    qtrade | 21635 of 560235 formulas scored (55 s)
+10:49:06 INFO    qtrade | 41635 of 560235 formulas scored (103 s)
+10:49:54 INFO    qtrade | 61635 of 560235 formulas scored (150 s)
+10:50:41 INFO    qtrade | 81635 of 560235 formulas scored (198 s)
+10:51:29 INFO    qtrade | 101635 of 560235 formulas scored (246 s)
+10:52:17 INFO    qtrade | 121635 of 560235 formulas scored (294 s)
+10:53:04 INFO    qtrade | 141635 of 560235 formulas scored (341 s)
+10:53:52 INFO    qtrade | 161635 of 560235 formulas scored (389 s)
+10:54:40 INFO    qtrade | 181635 of 560235 formulas scored (437 s)
+10:55:28 INFO    qtrade | 201635 of 560235 formulas scored (485 s)
+10:56:16 INFO    qtrade | 221635 of 560235 formulas scored (533 s)
+10:57:05 INFO    qtrade | 241635 of 560235 formulas scored (582 s)
+10:57:59 INFO    qtrade | 261635 of 560235 formulas scored (636 s)
+10:58:53 INFO    qtrade | 281635 of 560235 formulas scored (690 s)
+10:59:48 INFO    qtrade | 301635 of 560235 formulas scored (745 s)
+11:00:42 INFO    qtrade | 321635 of 560235 formulas scored (799 s)
+11:01:37 INFO    qtrade | 341635 of 560235 formulas scored (854 s)
+11:02:32 INFO    qtrade | 361635 of 560235 formulas scored (909 s)
+11:03:27 INFO    qtrade | 381635 of 560235 formulas scored (964 s)
+11:04:22 INFO    qtrade | 401635 of 560235 formulas scored (1019 s)
+11:05:19 INFO    qtrade | 421635 of 560235 formulas scored (1076 s)
+11:06:11 INFO    qtrade | 441635 of 560235 formulas scored (1128 s)
+11:07:06 INFO    qtrade | 461635 of 560235 formulas scored (1182 s)
+11:08:01 INFO    qtrade | 481635 of 560235 formulas scored (1238 s)
+11:08:58 INFO    qtrade | 501635 of 560235 formulas scored (1295 s)
+11:09:51 INFO    qtrade | 521635 of 560235 formulas scored (1348 s)
+11:10:47 INFO    qtrade | 541635 of 560235 formulas scored (1404 s)
+11:11:38 INFO    qtrade | 560235 of 560235 formulas scored (1455 s)
+11:12:00 INFO    qtrade | 50 of 50 formulas scored (2 s)
+11:12:01 INFO    qtrade | all stocks: 14808 symbols (active + delisted)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (1 s)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (0 s)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (0 s)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (0 s)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (0 s)
+11:23:48 INFO    qtrade | 1 of 1 formulas scored (0 s)
+{
+ "features": 1635,
+ "pool": 400,
+ "stocks": 1000,
+ "formulas": 560235,
+ "variants_scored": 1630574,
+ "select": [
+  "2006-01-03",
+  "2014-12-26"
+ ],
+ "check": [
+  "2014-12-24",
+  "2026-12-23"
+ ],
+ "net_positive_2006_14": 0.25755960784361825,
+ "best_t": 4.011032607742869,
+ "luck_bar_t": 5.762408051352815,
+ "luck_median_best_t": 4.672014995867648,
+ "above_luck_bar": 0,
+ "finalists": 50,
+ "survivors": 0,
+ "net_positive_2015_on": 20,
+ "median_net_sharpe_2006_14": 1.290996518806886,
+ "median_net_sharpe_2015_on": -0.05551535008645632,
+ "best_net_sharpe_2015_on": 0.6915323542801136,
+ "book": {
+  "0x cost": {
+   "sharpe_2006_14": 4.147469793753042,
+   "sharpe_2015_on": 0.5028565613191622,
+   "t_2015_on": 1.7393521127818206,
+   "return_2015_on": 0.018042853264760076,
+   "vol_2015_on": 0.035880715600941145
+  },
+  "1x cost": {
+   "sharpe_2006_14": 3.9231244373554195,
+   "sharpe_2015_on": 0.27952036855834533,
+   "t_2015_on": 0.9668449832733329,
+   "return_2015_on": 0.010026803927695309,
+   "vol_2015_on": 0.035871460743306716
+  },
+  "3x cost": {
+   "sharpe_2006_14": 3.4646823902347017,
+   "sharpe_2015_on": -0.16748464791886578,
+   "t_2015_on": -0.5793198272127181,
+   "return_2015_on": -0.006005294746434229,
+   "vol_2015_on": 0.035855792283382065
+  }
+ },
+ "placebo": {
+  "best_t": 3.3562541301466404,
+  "luck_bar_t": 5.782898091592914,
+  "above_luck_bar": 0,
+  "finalists": 50,
+  "survivors": 0,
+  "net_positive_2015_on": 7,
+  "median_net_sharpe_2006_14": 1.3418723338807488,
+  "median_net_sharpe_2015_on": -0.3078049438316807,
+  "best_net_sharpe_2015_on": 0.2924627447750552
+ },
+ "with_delisted": {
+  "checked": 6,
+  "net_positive": 1,
+  "median_net_sharpe": -0.0820163898010948
+ }
+}

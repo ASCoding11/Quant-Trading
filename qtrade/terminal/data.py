@@ -1,7 +1,11 @@
-"""Pack daily prices into one compact JSON file for the terminal.
+"""Pack daily prices and point-in-time fundamental signals into one JSON file for the terminal.
 
 Each ticker is a base64 string of little-endian int16 daily log-price changes in basis points,
 quantised cumulatively so rounding never drifts. Prices are split- and dividend-adjusted closes.
+
+Each fundamental signal is a base64 int8 matrix (days on the weekly grid x stocks) of percentile
+ranks from -100 (worst) to 100 (best), with -128 for "no data". They come from SEC filings and are
+used from the trading day after filing. Higher always means the literature expects a higher return.
 
     python -m qtrade.terminal.data --out reports/terminal/prices.json
 """
@@ -11,6 +15,7 @@ import argparse
 import base64
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -19,6 +24,8 @@ from ..utils import LOG
 
 UNIVERSE = Path("config/terminal_universe.csv")
 START = "2012-01-01"
+GRID = 5            # trading days between fundamental snapshots, counted back from the last day
+FACTS_URL = "https://github.com/ASCoding11/Quant-Trading/releases/download/public-data/fundamentals.parquet"
 SCALE = 1e4
 
 
@@ -62,8 +69,31 @@ def pack(close: pd.DataFrame, sectors: dict[str, str], raw_close: pd.DataFrame |
             "dates": [d.strftime("%Y%m%d") for d in close.index], "t": out}
 
 
-def build(universe: Path = UNIVERSE, start: str = START) -> dict:
+def rank_matrix(x: pd.DataFrame) -> str:
+    r = x.rank(axis=1, pct=True)
+    n = x.notna().sum(axis=1)
+    r = ((r - 0.5 / n.to_numpy()[:, None]) * 200 - 100).where(n >= 30)   # too few names: no cross-section
+    return base64.b64encode(r.round().fillna(-128).astype("int8").to_numpy().tobytes()).decode()
+
+
+def fundamental_ranks(md, stocks: list[str], facts: pd.DataFrame) -> dict:
+    """Ranks of every fundamental signal on the weekly grid, reusing the research definitions."""
+    from ..research.alt_signals import fundamental_signals
+    from ..research.ideas import net_buyback, rd_intensity
+
+    ret = md.close.pct_change(fill_method=None)
+    ctx = SimpleNamespace(ret=ret, market_ret=ret[stocks].mean(axis=1))
+    sig = fundamental_signals(md, ctx, facts)
+    sig["net_buyback"], sig["rd_intensity"] = net_buyback(md, ctx, facts), rd_intensity(md, ctx, facts)
+    n = len(md.dates)
+    days = list(range((n - 1) % GRID, n, GRID))
+    return {"stocks": stocks, "days": days,
+            "sig": {k: rank_matrix(v[stocks].iloc[days].replace([np.inf, -np.inf], np.nan)) for k, v in sig.items()}}
+
+
+def build(universe: Path = UNIVERSE, start: str = START, facts_path: str | None = None) -> dict:
     from ..data.loader import download_prices, last_completed_session
+    from ..data.market import FIELDS, MarketData
 
     u = pd.read_csv(universe)
     end = last_completed_session()
@@ -71,7 +101,14 @@ def build(universe: Path = UNIVERSE, start: str = START) -> dict:
     close = md.close.loc[:end]
     raw = md.raw_close.loc[:end] if md.raw_close is not None else None
     vol = (raw * md.raw_volume.loc[:end]).iloc[-63:].median() if raw is not None else None
-    return pack(close, dict(zip(u["ticker"], u["sector"])), raw, vol)
+    sectors = dict(zip(u["ticker"], u["sector"]))
+    out = pack(close, sectors, raw, vol)
+    stocks = [t for t in out["t"] if sectors.get(t) != "ETF"]
+    fields = {f: getattr(md, f).loc[:end] for f in FIELDS}
+    md = MarketData(**fields, raw_close=raw)
+    facts = pd.read_parquet(facts_path or FACTS_URL)
+    out["f"] = fundamental_ranks(md, stocks, facts[facts["ticker"].isin(stocks)])
+    return out
 
 
 def main(argv=None) -> None:

@@ -1,5 +1,5 @@
-"""Stat arb terminal: pair scanner, pair workbench, residual s-scores and walk-forward books.
+"""Signal stacking terminal: combine many weak signals into one score, walk forward, charge costs.
 
-``data.py`` packs daily prices for the browser, ``web/engine.js`` does all the maths (it runs in
-Node, in a web worker and in the page) and ``python -m qtrade.terminal`` serves it locally.
+``data.py`` packs prices and point-in-time SEC fundamentals for the browser, ``web/engine.js`` does
+the maths (page, web worker and Node share it) and ``python -m qtrade.terminal`` serves it locally.
 """

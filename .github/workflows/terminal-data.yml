@@ -1,6 +1,6 @@
 name: terminal-data
 
-# Daily prices for the stat arb terminal (qtrade/terminal). This repository is public and market
+# Daily prices and SEC fundamentals ranks for the signal stacking terminal (qtrade/terminal). This repository is public and market
 # data must not be republished, so the file is encrypted with config/terminal_public_key.pem
 # before it goes to the "terminal-data" release.
 

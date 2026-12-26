@@ -2,7 +2,7 @@ name: terminal-data
 
 # Daily prices for the stat arb terminal (qtrade/terminal). This repository is public and market
 # data must not be republished, so the file is encrypted with config/terminal_public_key.pem
-# before it goes to terminal/ on the "results" branch.
+# before it goes to the "terminal-data" release.
 
 on:
   push:
@@ -31,20 +31,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m qtrade.terminal.data --out reports/terminal/prices.json --encrypt config/terminal_public_key.pem
-      - name: Publish to the results branch
+      - name: Publish to the terminal-data release (replaced in place, so the repo doesn't grow)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test ! -f reports/terminal/prices.json   # never publish prices in the clear
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3 4 5; do
-            RES=$(mktemp -d); cd "$RES"; git init -q
-            git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-            git fetch -q --depth 1 origin results && git checkout -q -B results FETCH_HEAD
-            mkdir -p terminal && cp "$GITHUB_WORKSPACE"/reports/terminal/*.enc terminal/
-            git add -A && git commit -q -m "Terminal prices (run ${{ github.run_id }})"
-            git push -q origin results && exit 0
-            sleep $((attempt * 15))
-          done
-          exit 1
+          gh release view terminal-data >/dev/null 2>&1 || gh release create terminal-data --prerelease \
+            --title "Terminal prices (encrypted)" --notes "Encrypted input for qtrade/terminal. Refreshed after each US close."
+          gh release upload terminal-data reports/terminal/*.enc --clobber

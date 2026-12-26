@@ -115,10 +115,10 @@ def build(universe: Path = UNIVERSE, start: str = START, facts_path: str | None 
     out = pack(close, sectors, raw, vol)
     stocks = [t for t in out["t"] if sectors.get(t) != "ETF"]
     fields = {f: getattr(md, f).loc[:end] for f in FIELDS}
-    md = MarketData(**fields, raw_close=raw)
+    md = MarketData(**fields, raw_close=raw, raw_volume=md.raw_volume.loc[:end] if raw is not None else None)
     facts = pd.read_parquet(facts_path or FACTS_URL)
     out["f"] = fundamental_ranks(md, stocks, facts[facts["ticker"].isin(stocks)],
-                                 (md.close * md.volume)[stocks])
+                                 md.dollar_volume[stocks])
     return out
 
 

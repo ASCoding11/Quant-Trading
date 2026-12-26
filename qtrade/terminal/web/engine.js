@@ -142,7 +142,8 @@
   }
 
   /* All signals on every grid day, turned into comparable scores: percentile rank, minus the sector
-     average when `neutral`, scaled to standard deviation 1. A stock without data scores 0. */
+     average when `neutral`, scaled to standard deviation 1. A stock without data scores 0. Only stocks
+     in the top `liquid` % by dollar volume on that day take part. */
   function signals(mk, neutral, liquid, tick) {
     const G = mk.grid.length, N = mk.stocks.length, S = SIGNALS.length;
     if (!mk.raw) {

@@ -1,0 +1,76 @@
+name: signal-search
+
+# Hundreds of thousands of candidate signals on real prices, chosen on 2006-2014
+# and checked once on 2015 onwards (qtrade/research/signal_search.py, where the
+# rules are). Results go to research/signal_search/ on the "results" branch.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["qtrade/research/signal_search.py", ".github/workflows/signal-search.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signal-search-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      DATA_KEY: ${{ secrets.DATA_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt numba
+      - run: python -m pytest -q tests/test_signal_search.py
+      - name: Restore price cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: prices-1000-15-2000-01-01-search-${{ github.run_id }}
+          restore-keys: |
+            zoo-data-
+            prices-1000-15-2000-01-01-
+      - name: Prices and fundamentals
+        run: |
+          [ -f data/universe.csv ] || python -m qtrade universe
+          python -m qtrade download
+          source scripts/datastore.sh
+          fetch_dataset fundamentals fundamentals || echo "no fundamentals"
+          rm -rf data/intraday
+          du -sh data/*; df -h .; free -g
+      - name: Search
+        timeout-minutes: 300
+        run: |
+          mkdir -p reports/signal_search
+          set -o pipefail
+          python -m qtrade.research.signal_search 2>&1 | tee reports/signal_search/run.log
+      - name: Publish to the results branch
+        if: always() && hashFiles('reports/signal_search/**') != ''
+        run: |
+          cat reports/signal_search/README.md >> "$GITHUB_STEP_SUMMARY" || true
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          RES=$(mktemp -d)
+          for attempt in 1 2 3 4 5; do
+            rm -rf "$RES"; mkdir -p "$RES"; cd "$RES"; git init -q
+            git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+            git fetch -q --depth 1 origin results && git checkout -q -B results FETCH_HEAD || { sleep 15; continue; }
+            D="research/signal_search/$(date -u +%Y-%m-%d)_${GITHUB_SHA::7}"
+            mkdir -p "$D" && cp -r "$GITHUB_WORKSPACE/reports/signal_search/." "$D/"
+            git add -A && git commit -q -m "Signal search ${GITHUB_SHA::7} (run ${{ github.run_id }})"
+            if git push -q origin results; then echo "published $D"; break; fi
+            sleep $((attempt * 15))
+          done

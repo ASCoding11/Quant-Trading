@@ -181,11 +181,22 @@ class MonthEndSheet:
                     timeout=30).raise_for_status()
 
 
-def closes(days: int = 70) -> pd.DataFrame:
+def closes(days: int = 70, tries: int = 3, wait_s: float = 20.0) -> pd.DataFrame:
+    """Daily closes of both legs. Yahoo sometimes returns one ticker empty, so retry until both are there."""
+    import time
+
     from ..data.loader import download_prices
 
-    md = download_prices([STOCK, BOND], start=f"{pd.Timestamp.now() - pd.Timedelta(days=days):%Y-%m-%d}")
-    return md.close
+    start = f"{pd.Timestamp.now() - pd.Timedelta(days=days):%Y-%m-%d}"
+    for attempt in range(tries):
+        close = download_prices([STOCK, BOND], start=start).close
+        missing = [t for t in (STOCK, BOND) if t not in close.columns]
+        if not missing:
+            return close
+        LOG.warning("no closes for %s (attempt %d of %d)", ", ".join(missing), attempt + 1, tries)
+        if attempt + 1 < tries:
+            time.sleep(wait_s)
+    raise RuntimeError(f"no closes for {', '.join(missing)} after {tries} tries")
 
 
 def status_line(now: pd.Timestamp, log: pd.DataFrame, today: date) -> str:

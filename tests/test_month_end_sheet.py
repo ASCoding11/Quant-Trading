@@ -65,3 +65,30 @@ def test_late_start_and_no_lookahead():
     held = (more[M.STOCK].pct_change() - more[M.BOND].pct_change()).loc["2026-12-28":] / 2
     sign = 1 if laggard == M.STOCK else -1
     np.testing.assert_allclose(log2["Day %"].iloc[1:].values / 100, sign * held.values, atol=1e-6)
+
+
+def test_closes_retries_when_a_leg_is_missing(monkeypatch):
+    import types
+
+    import pandas as pd
+
+    from qtrade.data import loader
+    from qtrade.intraday import month_end_sheet as me
+
+    idx = pd.bdate_range("2026-12-01", periods=3)
+    calls = []
+
+    def fake(tickers, start):
+        calls.append(1)
+        cols = ["SPY"] if len(calls) == 1 else ["SPY", "TLT"]
+        return types.SimpleNamespace(close=pd.DataFrame(1.0, index=idx, columns=cols))
+
+    monkeypatch.setattr(loader, "download_prices", fake)
+    assert list(me.closes(wait_s=0).columns) == ["SPY", "TLT"]
+    assert len(calls) == 2
+
+    monkeypatch.setattr(loader, "download_prices",
+                        lambda tickers, start: types.SimpleNamespace(close=pd.DataFrame(1.0, index=idx, columns=["SPY"])))
+    import pytest
+    with pytest.raises(RuntimeError, match="TLT"):
+        me.closes(wait_s=0)

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal stack terminal</title>
+<meta name="claude:search" content="A trading research terminal that stacks 21 stock signals into one score and tests it on real prices after costs. Switch signals on and off, choose how they are weighted, and see the backtest, today's long and short lists with share counts, and a scorecard for each signal. Steel grey panels with black and red charts. Also: signal stacking, alpha combination, multi-factor model, quant dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#20252a);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#4d565e,#a3adb6);--line:light-dark(#c3cbd2,#363d44);--faint:light-dark(#a9b3bb,#59636c);--red:light-dark(#d91e14,#ff5a4c);--blue:light-dark(#1a5fc4,#5b9dff);--mid:light-dark(#eceff1,#2c3238);--bar:#0c0e10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,46px)}h2{font-size:22px}h3{font-size:16px}
+p{margin:0}.mute{color:var(--mute)}.small{font-size:14px}
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:6px max(16px,calc((100vw - 1400px)/2))}
+header b{font:600 17px "Inter Tight",Inter,sans-serif;margin-right:auto}
+nav{display:flex;gap:4px}nav a{color:#c9d1d8;text-decoration:none;padding:10px 12px;min-height:44px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:#fff;border-color:#ff5a4c}
+main{max-width:1432px;margin:auto;padding:20px 16px 48px;display:grid;gap:16px}
+[hidden]{display:none!important}
+.panel{background:var(--panel);padding:18px;border-radius:4px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+.half{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.col{display:grid;gap:16px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:16px}.facts div{display:grid}.facts .big{font-size:26px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mute);font-size:13px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--mid);border:0;border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:var(--line)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select,input[type=number],input[type=search]{background:var(--panel);border:1px solid var(--faint);border-radius:4px;min-height:44px;padding:0 10px;width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px;align-items:end}
+label{display:grid;gap:4px;font-size:14px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}th{font-weight:500;color:var(--mute);font-size:14px;text-align:right;vertical-align:bottom}td{text-align:right}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}.scroll .name{position:sticky;left:0;background:var(--panel)}
+tr.pick{cursor:pointer}tr.pick:hover td{background:var(--mid)}tr.on td{background:var(--mid);font-weight:600}
+#methods td{padding-block:0}td button{background:none;padding:0;text-align:left;font-weight:inherit}td button:hover{background:none;text-decoration:underline}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr) 84px;gap:0 10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.w{display:grid;grid-template-columns:1fr 34px;gap:6px;align-items:center;font-size:13px;text-align:right}.w i{height:8px;background:var(--ink);justify-self:start}
+.fam{display:flex;justify-content:space-between;align-items:center;margin-top:8px;border-bottom:1px solid var(--line)}.fam button{background:none;font-size:14px;color:var(--mute);padding:0 4px}
+.dv{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.dv span:last-child{text-align:right}.axis{position:relative;height:12px;background:linear-gradient(var(--faint),var(--faint)) 50%/1px 100% no-repeat}.axis i{position:absolute;top:0;height:12px}
+#tip{position:fixed;pointer-events:none;background:var(--bar);color:#fff;padding:8px 10px;border-radius:4px;font-size:13px;z-index:9;max-width:260px}
+#load{min-height:60vh;display:grid;place-content:center;gap:14px;text-align:center}#load progress{width:min(340px,80vw)}
+.busy{opacity:.45}.note{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+@media(max-width:1000px){.two,.half{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.scroll .name{width:36vw}nav a{padding:10px 8px}.panel{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.w i,.axis i{transition:width .2s}}
+</style></head><body>
+<header><b>Signal stack terminal</b><span class="small" id="asof"></span>
+<nav aria-label="Views"><a href="#stack">Stack</a><a href="#today">Today</a><a href="#signals">Signals</a></nav></header>
+<main id="load"><h1>Loading 1,000 stocks</h1><progress id="bar" max="1" value="0"></progress><p class="mute" id="what">Prices and company filings since 2012</p></main>
+<main id="stack" hidden>
+  <div class="two"><div class="col">
+    <section class="panel" id="hero"><h1 id="head"></h1><p id="sub" class="mute" style="margin-top:10px;max-width:70ch"></p>
+      <div class="facts" id="facts"></div><svg id="curve" height="380" role="img" aria-label="Growth of the book after costs for each weighting method" style="margin-top:20px"></svg><p class="small mute" id="key" hidden>Red is the chosen method, solid black or white is the best single signal, grey is the rest.</p>
+      <p class="small mute note">The 1,000 stocks are companies that are large today and have traded for 15 years. Companies that failed are missing, so treat every figure as optimistic or at least uncertain.</p></section>
+    <section class="panel"><h2>Six ways to weight the same signals</h2><p class="mute small" style="margin:6px 0 10px">After costs unless stated. Choose a row to use that method everywhere.</p>
+      <div class="scroll"><table id="methods"></table></div><p class="small mute note" id="methodwhy"></p></section>
+    <section class="panel"><h2>Rules of the book</h2><div class="form" id="rules">
+      <label for="step">Rebalance<select id="step"><option value="1">Every week</option><option value="2">Every two weeks</option><option value="4">Every four weeks</option><option value="12">Every twelve weeks</option></select></label>
+      <label for="names">Stocks per side<input id="names" type="number" min="5" max="200" step="5"></label>
+      <label for="liquid">Stocks allowed<select id="liquid"><option value="25">250 most traded then</option><option value="50">500 most traded then</option><option value="75">750 most traded then</option><option value="100">All 1,000</option></select></label>
+      <label for="cost">Trading cost, bp per side<input id="cost" type="number" min="0" max="100" step="1"></label>
+      <label for="borrow">Short borrow fee, % a year<input id="borrow" type="number" min="0" max="30" step="0.5"></label>
+      <label for="delay">Orders fill<select id="delay"><option value="1">At the next close</option><option value="0">At the same close (optimistic)</option></select></label>
+      <label class="ck" for="neutral"><input type="checkbox" id="neutral">Compare within sectors</label>
+      <label class="ck" for="hedge"><input type="checkbox" id="hedge">Hedge market beta with SPY</label>
+      <label class="ck" for="buffer"><input type="checkbox" id="buffer">Hold until clearly out of favour</label></div>
+      <p style="margin-top:14px"><button id="reset">Back to the starting rules</button></p></section>
+  </div>
+  <aside class="panel"><h2>Signals in the stack</h2><p class="mute small" style="margin-top:6px">Bars show each one's weight today.</p><div id="siglist"></div></aside></div>
+</main>
+<main id="today" hidden>
+  <section class="panel"><h1 id="thead"></h1><p class="mute" id="tsub" style="margin-top:10px;max-width:75ch"></p>
+    <p id="small" class="note" style="max-width:75ch" hidden></p><div class="form" style="max-width:640px"><label for="capital">Total position size, long plus short, $<input id="capital" type="number" min="500" step="500"></label>
+    <label for="find">Look up a stock<input id="find" type="search" list="all" autocomplete="off" placeholder="Such as AAPL"></label><datalist id="all"></datalist></div></section>
+  <section class="panel" id="detail"></section>
+  <div class="half"><section class="panel"><h2>Buy</h2><div class="scroll"><table id="longs"></table></div></section>
+  <section class="panel"><h2>Sell short</h2><div class="scroll"><table id="shorts"></table></div></section></div>
+</main>
+<main id="signals" hidden>
+  <section class="panel"><h1 id="shead">Scoring each signal alone</h1><p class="mute" id="ssub" style="margin-top:10px;max-width:75ch"></p>
+    <div class="scroll" style="margin-top:14px"><table id="score"></table></div></section>
+  <div class="half"><section class="panel"><h2>Which signals say the same thing</h2><p class="mute small" style="margin:6px 0 12px">Correlation of what each signal earned. Blue pairs move together, red pairs offset each other.</p><svg id="heat" role="img" aria-label="Correlation between signals"></svg></section>
+  <section class="panel"><h2 id="mphead">Real structure against noise</h2><p class="mute small" style="margin:6px 0 12px" id="mpsub"></p><svg id="eig" height="320" role="img" aria-label="Eigenvalues of the signal correlation matrix against the noise limit"></svg></section></div>
+</main>
+<div id="tip" hidden></div>
+<script src="engine.js"></script><script src="app.js"></script>
+</body></html>

@@ -360,6 +360,32 @@ job can only run 6 hours, so it hands over to a follow-up run mid-afternoon.
 > starts at $100k, so paper trading is fine, but this strategy **cannot be run
 > with real money in a $10k account**: it day-trades dozens of times a day.
 
+## Signal stack terminal
+
+A browser terminal that combines 21 signals (12 from prices, 7 from company accounts, 2 from earnings)
+into one score per stock and shows what that would have earned after costs.
+
+```
+python -m qtrade.terminal          # downloads fresh data, then open http://localhost:8000
+```
+
+- **Stack**: switch signals on and off, pick one of six weighting methods (equal, track record, Kalman
+  filter, optimised, optimised after Marchenko-Pastur noise cleaning, best single signal) and change the rules.
+- **Today**: current buys and shorts in whole shares, and why each stock scores as it does. It never sends orders.
+- **Signals**: how well each signal alone predicted 1, 4 and 12 weeks, and which ones overlap.
+
+Weights at each date are learned from the previous three years only, orders fill at the next close, and
+only stocks that were liquid at the time are traded. Every version tried is logged in the browser and
+lowers the "chance of a real edge" figure (the deflated Sharpe ratio).
+
+First result, February 2016 to December 2026, starting rules (equal weight, four-weekly, 50 names a side,
+5 bp costs): net Sharpe 0.12, with -0.41 up to 2020 and 0.63 since 2021. That can't be told from luck.
+An earlier version limited to the 300 most traded stocks of today scored -0.39 with 30 names a side; it was replaced because
+choosing by today's trading volume looks ahead. The 1,000-stock list still leaves out companies that failed.
+
+`terminal-data.yml` refreshes the data after each US close. Prices can't be republished, so the file is
+encrypted with `config/terminal_public_key.pem` before it goes to the `terminal-data` release.
+
 ## Paper trading
 
 1. Create a free account at [alpaca.markets](https://alpaca.markets), switch

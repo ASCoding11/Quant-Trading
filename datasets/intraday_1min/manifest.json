@@ -2,10 +2,10 @@
   "timeframe": "1Min",
   "symbols": 200,
   "symbols_requested": 200,
-  "total_rows": 206481388,
+  "total_rows": 206785159,
   "first": "2016-01-04 09:30:00-05:00",
-  "last": "2026-12-24 15:59:00-05:00",
-  "updated": "2026-12-26T16:12:18.793471+00:00",
+  "last": "2026-12-31 15:59:00-05:00",
+  "updated": "2027-01-02T17:07:15.299898+00:00",
   "complete": true,
   "api_calls": 200,
   "start_requested": "2016-01-01"
